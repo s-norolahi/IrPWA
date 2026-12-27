@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ایران رادیاتور</string>
+    <string name="title_activity_main">ایران رادیاتور</string>
+    <string name="package_name">ir.iranradiatorcs.aftersale</string>
+    <string name="custom_url_scheme">ir.iranradiatorcs.aftersale</string>
+</resources>
