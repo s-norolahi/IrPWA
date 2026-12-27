@@ -1,0 +1,120 @@
+:host {
+    display: block;
+}
+
+.contract-container {
+    direction: rtl;
+    font-family: Tahoma, Arial, sans-serif;
+
+    background: #fff;
+
+    color: #222;
+
+    max-width: 210mm;
+
+    margin: auto;
+
+    padding: 15px;
+
+    line-height: 2;
+
+    border: 1px solid #dcdcdc;
+}
+
+.contract-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    border-bottom: 2px solid #222;
+
+    padding-bottom: 16px;
+
+    margin-bottom: 24px;
+}
+
+ul,
+ol {
+   list-style: none;
+}
+
+li {
+    direction: rtl !important;
+
+    text-align: right !important;
+}
+
+.logo-area {
+    min-width: 100px;
+}
+
+.title-area {
+    text-align: center;
+    position: relative;
+    left: 3%;
+    flex: 1;
+}
+
+.title-area h1 {
+    margin: 0;
+
+    font-size: 18px;
+}
+
+.meta {
+    margin-top: 12px;
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 32px;
+
+    flex-wrap: wrap;
+}
+
+section {
+    margin-bottom: 24px;
+}
+
+section h2 {
+    font-size: 18px;
+
+    border-right: 4px solid #444;
+
+    padding-right: 12px;
+
+    margin-bottom: 12px;
+}
+
+.amount {
+    font-size: 18px;
+
+    font-weight: bold;
+}
+
+.signature-section {
+    margin-top: 60px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 40px;
+}
+
+.signature-card {
+    flex: 1;
+
+    text-align: center;
+}
+
+.signature-box {
+    border-top: 1px solid #000;
+
+    margin-top: 60px;
+
+    padding-top: 12px;
+}

@@ -1,0 +1,32 @@
+<c-layout />
+<div class="mainContent" style="position: relative;top:10px">
+    
+    <form [formGroup]="form">
+        <div class="profileOuter">
+            <a (click)="openUploader()" class="profileImageContainer">
+                <img *ngIf="!imageSrc" class="profileImage"  alt="انتخاب عکس" [src]="'data:image/png;base64,'+profileImageBinary"/>
+                <img *ngIf="imageSrc" [src]="imageSrc" alt="Preview" class="profileImage">
+            </a>
+            <img />
+        </div>
+        <p>1-شماره حساب ملت</p>
+        <p>2- حساب بدون شناسه پرداخت </p>
+        <p>3-حساب به نام خود تکنسین  </p>    
+        <input type="file"   (change)="onFileChange($event)" #upl style="display: none;" accept="image/*"/>
+        <c-dropdown formControlName="shirtSizeId" [options]="shirtSizeList" placeholder="سایز پیراهن  را انتخاب نمایید"
+            label="سایز لباس" [controlItem]="form.get('shirtSizeId')">
+        </c-dropdown>
+        <c-input label="کد اقتصادی" controlName="economicNumber" [formGroup]="form"
+            placeholder="کد اقتصادی  را وارد نمایید" />
+        <c-input label="شماره حساب" controlName="accountNumber" [formGroup]="form"
+            placeholder="شماره حساب  را وارد نمایید" />
+        <c-input label="کد پستی" controlName="postalCode" [formGroup]="form" placeholder="کد پستی  را وارد نمایید" />
+        <c-textarea label="آدرس" controlName="address" [formGroup]="form"
+            placeholder="آدرس را وارد نمایید"  />
+
+    </form>
+    <div class="center" >
+        <c-button [buttonConfig]="saveBtn" [loading]="loading" (click)="submitForm()"
+            />
+    </div>
+</div>

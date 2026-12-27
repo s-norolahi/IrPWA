@@ -1,0 +1,21 @@
+@use "../../../assets/styles/variables.scss" as v;
+::ng-deep .p-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 2px !important;
+    /* Native PWA touch-action improvement */
+    touch-action: manipulation;
+    
+    /* Ensure no blue highlight on mobile tap */
+    -webkit-tap-highlight-color: transparent;
+    background-color: v.$header-background-color;
+}
+::ng-deep .p-toolbar .pi,
+::ng-deep .p-toolbar span{
+    color:v.$header-menu-color !important;
+}
+/* Ensure the header doesn't hide behind the status bar on mobile */
+body {
+    padding-top: env(safe-area-inset-top);
+}

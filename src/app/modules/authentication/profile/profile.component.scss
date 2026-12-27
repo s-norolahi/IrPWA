@@ -1,0 +1,19 @@
+.profileImage{
+    width: 104px;
+    height: 104px;    
+    border-radius: 50%;   
+    position: relative;
+    top: 1px;
+    right: 1px;
+}
+.profileOuter{
+    display: flex;
+    justify-content: center;
+}
+.profileImageContainer{
+    width: 110px;
+    height: 110px;
+    padding: 1px;
+    border: 1px solid #a5a1a1;
+    border-radius: 50%; 
+}

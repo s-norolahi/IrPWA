@@ -1,0 +1,13 @@
+<div class="form-group" [formGroup]="formGroup">
+    <label class="flaotLabel">{{ label }}</label>
+    <textarea    pInputTextarea  style="width: 100%;" 
+      [formControlName]="controlName"   
+      [placeholder]="placeholder"
+      class="form-control"
+      [disabled]="disabled"
+      [value]="defaultValue"
+    ></textarea>    
+    <div *ngIf="errorMessage" >
+      <small class="error" style="color: red;">{{errorMessage}}</small>
+    </div>
+  </div>  

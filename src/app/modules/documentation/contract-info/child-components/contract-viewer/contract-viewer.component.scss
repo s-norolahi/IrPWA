@@ -1,0 +1,18 @@
+.contract-box{
+    height:calc(92vh - 180px);
+    overflow-y:auto;
+    border:1px solid #ccc;
+    padding:10px;
+    margin-bottom:15px;
+    }
+    ::ng-deep .p-card-body{
+        padding: 5px !important;
+    }
+    .actions{
+        display: flex;
+        justify-content: space-between;
+        flex-direction: row;
+        flex-basis: 30%;
+        padding: 10px 0px;
+        
+    }

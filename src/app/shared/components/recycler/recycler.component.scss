@@ -1,0 +1,30 @@
+@use "../../../../assets/styles/variables.scss" as v;
+.list-container{
+    text-align: center;
+    max-width: 960px;    
+    margin: 0 auto;
+    padding:2%;
+    padding: 2%;    
+    max-height: calc(80vh - 50px);
+    overflow: auto;
+}
+::ng-deep .recycle-item{    
+    border-radius: 10px;
+    background-color: #fff;
+    padding: 15px;
+    padding-bottom: 10px;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, .096);
+    margin-bottom: 15px;
+    text-align: right;
+}
+::ng-deep .recycle-item:hover{
+    cursor: pointer;
+}
+::ng-deep .propTitle{
+    font-size: var(--fs-xs);
+    font-weight: normal;
+    color: v.$prop-title-color;
+}
+::ng-deep .parentContainer{
+    padding: 10px 21px;
+}

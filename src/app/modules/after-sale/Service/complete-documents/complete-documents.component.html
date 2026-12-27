@@ -1,0 +1,44 @@
+<c-layout />
+<div class="outerDiv">
+    <div class="centered-div">
+        <h3>تکمبل مدارک</h3>
+
+        <form [formGroup]="form">
+            <div class="grid-container onColumnLayout">
+                <div class="col-1 p-fluid">
+                    <c-uploader formControlName="nationalCardImage" [controlItem]="form.get('nationalCardImage')"
+                        [formGroup]="form" label="ثبت تصویر کارت ملی" />
+                    <a (click)="getImage(8)">مشاهده تصویر کارت ملی</a>
+                    <a *ngIf="attachments.nationalCardImage!=''" (click)="removeAttachment(8)"
+                        style="float: left;">حذف</a>
+                    <c-image [imageSrc]="attachments.nationalCardImage" />
+                </div>
+                <div class="col-4 p-fluid">
+                    <c-uploader formControlName="bankCardImage" [controlItem]="form.get('bankCardImage')"
+                        [formGroup]="form" label="ثبت تصویر کارت بانکی" />
+                    <a (click)="getImage(25)">مشاهده تصویر کارت بانکی</a>
+                    <a *ngIf="attachments.bankCardImage!=''" (click)="removeAttachment(25)" style="float: left;">حذف</a>
+                    <c-image [imageSrc]="attachments.bankCardImage" />
+                </div>
+                <div class="col-4 p-fluid">
+                    <c-uploader formControlName="businessLicenseImage" [controlItem]="form.get('businessLicenseImage')"
+                        [formGroup]="form" label="ثبت تصویرجواز کسب" />
+                    <a (click)="getImage(9)">مشاهده تصویر جواز کسب</a>
+                    <a *ngIf="attachments.businessLicenseImage!=''" (click)="removeAttachment(9)"
+                        style="float: left;">حذف</a>
+                    <c-image [imageSrc]="attachments.businessLicenseImage" />
+                </div>
+                <div class="col-4 p-fluid">
+                    <c-uploader formControlName="sanaImage" [controlItem]="form.get('sanaImage')" [formGroup]="form"
+                        label="ثبت تصویر ثنا" />
+                    <a (click)="getImage(24)">مشاهده تصویر ثنا</a>
+                    <a *ngIf="attachments.sanaImage!=''" (click)="removeAttachment(24)" style="float: left;">حذف</a>
+                    <c-image [imageSrc]="attachments.sanaImage" />
+                </div>
+                <div class="col-4 p-fluid">
+                    <c-button [buttonConfig]="saveBtn" [loading]="loading" (click)="submitForm()" />
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

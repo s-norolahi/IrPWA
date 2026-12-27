@@ -1,0 +1,75 @@
+
+<div class="center">    
+    <div class="mainContent  center">
+        <form [formGroup]="form">            
+                <div>
+                    <c-input type="text" label="موبایل" controlName="mobile" [formGroup]="form" [maxlength]="11"
+                        placeholder="موبایل را وارد نمایید" />
+                    <a style="position: absolute;right: 90%;top: 35px;"
+                        (click)="findCustomerByMobile(form.value.mobile)"><i class="pi pi pi-check"
+                            style="color: green"></i></a>
+                </div>
+                <c-dropdown formControlName="customerTitleId" [options]="customerTitleList"
+                    placeholder="عنوان مشتری را انتخاب نمایید" label="عنوان مشتری"
+                    [controlItem]="form.get('customerTitleId')">
+                </c-dropdown>
+
+                <c-input type="text" label="نام مشتری" controlName="firstName" [formGroup]="form"
+                    placeholder="نام مشتری را وارد نمایید" />
+                <c-input type="text" label="نام خانوادگی مشتری" controlName="lastName" [formGroup]="form"
+                    placeholder="نام خانوادگی مشتری را وارد نمایید" />
+                <c-dropdown formControlName="nationalCodeTypeId" [options]="nationalTypeList" placeholder="نوع کد ملی"
+                    label="نوع کد ملی" [controlItem]="form.get('nationalCodeTypeId')">
+                </c-dropdown>
+                <c-input type="text" label="کد ملی" controlName="nationalCode" [formGroup]="form" [maxlength]="10"
+                    placeholder="کد ملی را وارد نمایید" />
+                <c-input type="text" label="موبایل دوم" controlName="secondMobile" [formGroup]="form"
+                    placeholder="موبایل دوم را وارد نمایید" />
+
+                <c-input type="text" label="شماره تماس" controlName="homeTel" [formGroup]="form" [maxlength]="20"
+                    placeholder="شماره تماس را وارد نمایید" />
+                <c-input type="text" label="شماره تماس" controlName="secondHomeTel" [formGroup]="form" [maxlength]="20"
+                    placeholder="شماره تماس دوم را وارد نمایید" />
+                <c-dropdown formControlName="provinceId" [options]="provinceList" placeholder="استان را انتخاب نمایید"
+                    label="استان" [controlItem]="form.get('provinceId')" (changeFromParent)="retriveCityList($event)">
+                </c-dropdown>
+                <c-dropdown formControlName="cityId" [options]="cityList" placeholder="شهر را انتخاب نمایید" label="شهر"
+                    [controlItem]="form.get('cityId')">
+                </c-dropdown>
+                <c-textarea label="آدرس" controlName="address" [formGroup]="form" placeholder="آدرس را وارد نمایید" />
+                <c-dropdown formControlName="serviceTypeId" [options]="serviceTypeList"
+                    (changeFromParent)="setServiceTypeValidators($event)" placeholder="نوع سرویس را انتخاب نمایید"
+                    label="نوع سرویس" [controlItem]="form.get('serviceTypeId')">
+                </c-dropdown>
+
+                <div style="position: relative;">
+                    <c-input type="text" label="سریال" controlName="serialNumber" [formGroup]="form"
+                        placeholder="سریال را وارد نمایید" />
+                    <a style="position: absolute;right: 83%;top: 30px;" (click)="getSerialInfo()"><i
+                            class="pi pi pi-check" style="color: green"></i></a>
+                    <a style="position: absolute;right: 90%;top: 30px;" (click)="openQrCode()"><i
+                            class="pi pi pi-qrcode"></i></a>
+                </div>
+                <c-dropdown formControlName="productId" [options]="productList" placeholder="محصول را انتخاب نمایید"
+                    label="محصول" [controlItem]="form.get('productId')"  (changeFromParent)="clearModel($event)">
+                </c-dropdown>
+                <c-auto-complete label="مدل" controlName="modelId" [formGroup]="form" placeholder="مدل را وارد نمایید"
+                    [filteredList]="productModelList" [getAutoCompleteItems]="getModelList"
+                    (onSelectItem)="setProduct($event)" [selectedName]="selectedModel.name"
+                    [selectedCode]="selectedModel.code" />
+
+                <c-textarea label="توضیحات" controlName="comment" [formGroup]="form"
+                    placeholder="توضیحات را وارد نمایید" />
+            
+            <div class="col-4 p-fluid">
+                <modal-container #scannerContainer width="40rem">
+                    <app-qr-scanner #qrScanner (sendToParent)="readSerialNo($event)" />
+                </modal-container>
+            </div>
+            <c-button *ngIf="(selectedServiceNo==0)" [buttonConfig]="saveBtn" [loading]="loading" (click)="submitForm()"
+            style="position: relative; bottom: 25px;" />
+        </form>
+        
+    </div>
+  
+</div>

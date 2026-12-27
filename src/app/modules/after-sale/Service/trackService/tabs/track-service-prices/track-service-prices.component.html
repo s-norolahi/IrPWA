@@ -1,0 +1,22 @@
+<form [formGroup]="form">
+    <c-label label="اجرت گارانتی" [value]="selectedItem.warrantyFreight" [isCurrency]="true"/>
+    <c-label label="قطعات گارانتی" [value]="selectedItem.warrantyPart" [isCurrency]="true"/>
+    <c-label label="کل گارانتی" [value]="selectedItem.warrantyTotal" [isCurrency]="true"/>
+    <c-label label="کل تاییدی" [value]="selectedItem.confirmedTotal" [isCurrency]="true"/>
+    <c-label label="سند تاییدی" [value]="selectedItem.confirmedTransNo" />
+    <c-label label="اجرت غیر گارانتی" [value]="selectedItem.outWarrantyFreight" [isCurrency]="true"/>
+    <c-label label="قطعات غیر گارانتی" [value]="selectedItem.outWarrantyPart" [isCurrency]="true"/>
+      
+
+    <c-input type="text" label="سایر هزینه های غیر گارانتی" controlName="outWarrantyOther" [formGroup]="form"
+    placeholder="سایر هزینه های غیر گارانتی" />
+    <c-input type="text" label="تخفیف غیر گارانتی" controlName="outWarrantyDiscount" [formGroup]="form"
+    placeholder="تخفیف غیر گارانتی" />
+
+    <c-label label="مالیات" [value]="selectedItem.tax" [isCurrency]="true"/>
+    <c-label label="پرداختی مشتری" [value]="selectedItem.customerPayment" [isCurrency]="true"/>
+    
+    <c-textarea label=" توضیحات سایر هزینه ها" controlName="otherComment" [formGroup]="form"
+    placeholder="توضیحات سایر هزینه ها"  [defaultValue]="selectedItem.otherComment"/>
+
+</form>

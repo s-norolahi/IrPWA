@@ -1,0 +1,16 @@
+<div class=" form-group card flex justify-content-center">
+    <div class="radio-group">
+        <p-radioButton
+          *ngFor="let option of options"
+          [name]="name"
+          [value]="option.value"
+          [label]="option.label"
+          [(ngModel)]="defaultValue"
+          [disabled]="disabled"
+          (onClick)="handleChange()"
+        ></p-radioButton>
+      </div>
+    <div *ngIf="controlItem?.invalid && controlItem?.touched">
+        <small class="error" style="color: red;">لطفا مقدار صحیح انتخاب نمایید</small>
+    </div>
+</div>

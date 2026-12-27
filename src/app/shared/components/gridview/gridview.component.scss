@@ -1,0 +1,11 @@
+ ::ng-deep  .p-column-filter input{
+    min-width: 100px;
+    font-size: 12px;
+ }
+ ::ng-deep  .p-column-filter-clear-button {
+   display: none !important;
+}
+.removed-row {
+   background-color: #f88288; /* Highlighted row color */
+   color: white;
+ }

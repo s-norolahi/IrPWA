@@ -1,0 +1,19 @@
+export interface VoucherGridItemDetail{
+    id:number
+    payTypeId:number,
+    voucherNo:string,
+    voucherName:string,
+    status:string,
+    billNo:string,
+    accountTypeId:number,
+    bankId:number,
+    price:number,
+    agentCode:number,
+    agentName:string,
+    technicianCode:string,
+    technicianName:string,
+    transNo:string,
+    orderNo:string,
+    voucherRemark:string,
+    factorImage:string
+}

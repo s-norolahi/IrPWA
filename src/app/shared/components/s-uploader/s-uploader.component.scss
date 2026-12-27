@@ -1,0 +1,79 @@
+.uploaderContainer{
+    display: flex;
+    justify-content: space-between;    
+    margin-bottom: 20px;;
+    text-align: right;
+    column-gap: 2px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 3%;
+}
+
+.uploaderContainer div:first{
+    flex-basis: 40% !important;
+}
+.uploaderContainer div:last-child{
+    flex-basis: 60% ;
+}
+.uploaderInput{
+    position: relative;
+}
+.uploaderInput img{
+    width: 20px;;    
+ 
+}
+.removeImage{
+    right: 20px;; 
+    position: relative;   
+    top: 8px;
+    width:20px !important;
+}
+.showImage{
+       
+    position: relative;
+    top: 8px;
+    z-index: 11;
+}
+.clearImage{
+    position: absolute;
+    right: 4px;
+    top: 5px;
+    z-index: 11;
+}
+.uploaderBtn{
+    display: inline-block;
+    height: 30px;
+    width: 60%;   
+    
+    color: #fff;
+    text-align: center;
+    padding: 2px;
+    border-radius: 30px;    
+    position: relative;
+}
+.uploaderBtn span{
+     display: inline-block;
+    width: 100%;    
+    position: relative;
+    
+    top: 2px;
+    text-align: center;
+    
+    
+}
+.uploaderBtn:hover{
+    cursor: pointer;
+}
+.moveBottom{
+    position: relative;
+    top: 10px;
+}
+.btnContainer{
+    display: inline-block;
+    width: 35px;
+    position: relative;
+}
+
+::ng-deep .btnContainer a:hover{
+    cursor: pointer !important;
+}

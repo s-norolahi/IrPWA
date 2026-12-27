@@ -1,0 +1,20 @@
+<p-sidebar [(visible)]="sidebarVisible" position="right"
+    [style]="{'padding-top': '2%','min-height': '100vh'}">
+
+    <div class="sidebar-header" >
+        <span style="font-weight: bold;">{{currentUserDisplayName}}</span>
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="float: left;">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+    </div>
+
+    <ul class="menu">  
+        <li><a href="dashboard"><span>خانه</span></a></li>    
+        <li><a href="/account/changePass"><span>تغییر رمز عبور</span></a></li>       
+        <li><a href="/" (click)="signOut()"><span>خروج</span></a></li>
+    </ul>  
+    <div class="versionContainer">
+        <span >{{onlineStatus}}</span>        
+        <span>{{version}}</span>
+    </div>
+</p-sidebar>

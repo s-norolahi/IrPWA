@@ -1,0 +1,7 @@
+<p-card header="ارسال قرارداد">
+    <div class="actions">
+        <c-button [buttonConfig]="submitConfig" (btnClick)="submit()" [loading]="sendFileLoading" />
+        <c-button [buttonConfig]="prevStepConfig" (btnClick)="refuseVideo.emit()" />
+    </div>
+
+</p-card>

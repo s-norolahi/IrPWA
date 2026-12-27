@@ -1,0 +1,70 @@
+<div *ngIf="selectedItem">
+
+
+    <form [formGroup]="form">
+        <c-label label="نام تکنسین" [value]="selectedItem.technicianName" /> 
+        <c-dropdown formControlName="serviceTypeId" [options]="serviceTypeList" placeholder="نوع سرویس را انتخاب نمایید"
+            label="نوع سرویس" [controlItem]="form.get('serviceTypeId')" (changeFromParent)="refreshValidators()">
+        </c-dropdown>
+        <c-dropdown formControlName="brandId" [options]="brandList" placeholder="برند را انتخاب نمایید" label="برند"
+            [controlItem]="form.get('brandId')" (changeFromParent)="retriveProductItems($event)">
+        </c-dropdown>
+        <c-dropdown formControlName="productId" [options]="productList" placeholder="محصول را انتخاب نمایید"
+            label="محصول" [controlItem]="form.get('productId')" (changeFromParent)="sendProductIdToParent($event)">
+        </c-dropdown>
+        <c-auto-complete label="مدل" controlName="modelId" [formGroup]="form" placeholder="مدل را وارد نمایید"
+            [above]="true" [filteredList]="productModelList" [getAutoCompleteItems]="getModelList"
+            (onSelectItem)="setProduct($event)" [selectedName]="selectedModel.name"
+            [selectedCode]="selectedModel.code" />
+        <c-dropdown formControlName="statusId" [options]="statusList" [above]="true"
+            placeholder="وضعیت را انتخاب نمایید" label="وضعیت" [controlItem]="form.get('statusId')" (changeFromParent)="refreshValidators()">
+        </c-dropdown>
+        <c-dropdown formControlName="warrantyTypeId" [options]="warrantyTypeList"
+            placeholder="نوع گارانتی را انتخاب نمایید" label="نوع گارانتی" [controlItem]="form.get('warrantyTypeId')">
+        </c-dropdown>
+        <c-dropdown formControlName="pendId" [options]="pendList" placeholder="علت تعلیق را انتخاب نمایید"
+            label="علت تعلیق" [controlItem]="form.get('pendId')">
+        </c-dropdown>
+        <div style="position: relative;">
+            <c-input type="text" label="سریال" controlName="serialNumber" [formGroup]="form"
+                placeholder="سریال را وارد نمایید" />
+            <a style="position: absolute;right: 83%;top: 30px;" (click)="getSerialInfo()"><i class="pi pi pi-check"
+                    style="color: green"></i></a>
+            <a style="position: absolute;right: 90%;top: 30px;" (click)="openQrCode(false)"><i
+                    class="pi pi pi-qrcode"></i></a>
+            <a style="position: absolute;right: 78%;top: 30px;" (click)="getSerialDynamicInfo()"><i class="pi pi pi-info"
+                    style="color: green"></i></a>
+        </div>
+        <div style="position: relative;">
+            <c-input type="text" [label]="(selectedItem.hasSerial2)?'یونیت داخلی':'دودکش'" controlName="outSerialNumber" [formGroup]="form"
+                placeholder="سریال را وارد نمایید" />
+            <a style="position: absolute;right: 83%;top: 30px;" (click)="getOutSerialInfo()"><i class="pi pi pi-check"
+                    style="color: green"></i></a>
+            <a style="position: absolute;right: 90%;top: 30px;" (click)="openQrCode(true)"><i
+                    class="pi pi pi-qrcode"></i></a>
+            <a style="position: absolute;right: 78%;top: 30px;" (click)="getOutSerialDynamicInfo()"><i class="pi pi pi-info"
+                    style="color: green"></i></a>
+        </div>
+        <!-- <c-input type="text" label="سریال" controlName="chimenySerialNumber" [formGroup]="form" [maxlength]="25"
+            placeholder="سریال را وارد نمایید"  /> -->
+        <c-textarea label=" توضیحات تکنسین" controlName="technicianComment" [formGroup]="form"
+            placeholder="توضیحات را وارد نمایید"  [defaultValue]="selectedItem.technicianComment"/>
+        <c-label-comment label="توضیحات مشتری" [value]="selectedItem.customerComment" />
+        <c-label-comment label="توضیحات رسید" [value]="selectedItem.receiptComment" />
+
+
+    </form>
+</div>
+
+<modal-container #dynamicInfoModalContainer width="60rem" headerTitle="اطلاعات سریال">
+    <div class="dynamicBox">
+        <div *ngFor="let item of dynamicInfo">
+            <c-label  [label]="item.label" [value]="item.value" />    
+        </div>
+        
+    </div>
+    
+</modal-container>
+<modal-container #scannerContainer width="40rem">
+    <app-qr-scanner #qrScanner (sendToParent)="readSerialNo($event)" />
+</modal-container>

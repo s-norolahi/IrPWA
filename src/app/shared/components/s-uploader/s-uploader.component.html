@@ -1,0 +1,34 @@
+<div class="uploaderContainer">
+    <div [ngClass]="config.hasFile ? 'moveBottom' : ''">
+        <span>{{config.title}}</span>
+    </div>
+    <div class="uploaderInput">
+        <div class="btnContainer">
+            <a *ngIf="config.hasFile" (click)="downloadFile()" title="مشاهده"
+                class="showImage"><img src="../../../../assets/image/gallery.png"></a>
+        </div>
+        <input #upl type="file" (change)="onFileChange($event)" style="display: none;" />
+        <div class="uploaderBtn" [ngStyle]="{'background-color': isPrognate ? '#60d81a':'#3B82F6'  }">
+            <span (click)="openUploader()">
+                انتخاب فایل
+            </span>
+
+            <a title="پاک کردن فایل انتخابی" *ngIf="isPrognate">
+                <img src="../../../../assets/image/buttons/delete.png" class="clearImage" (click)="clearImage()" />
+            </a>
+        </div>
+        <div class="btnContainer" style="width: 20px;">
+            <a *ngIf="config.hasFile && (config.enableDelete!=false)" (click)="removeImage()" title="حذف" class="removeImage">
+                <img src="../../../../assets/image/buttons/cancel1.png" /></a>
+        </div>
+
+    </div>
+
+    <!-- <div class="imageToolBar" [ngClass]="config.hasFile ? 'moveBottom' : ''" >
+        <a *ngIf="config.hasFile" (click)="downloadFromParent.emit(config.titleId)" title="مشاهده"><img
+                src="../../../../assets/image/customer.png"></a>
+        <a *ngIf="config.hasFile" (click)="removeImage()" title="حذف"><img
+                src="../../../../assets/image/buttons/cancel1.png" /></a>
+    </div> -->
+
+</div>

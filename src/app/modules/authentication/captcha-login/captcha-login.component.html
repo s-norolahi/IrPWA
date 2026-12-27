@@ -1,0 +1,107 @@
+<div class="wrap">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+
+    <div class="card">
+        <div class="brand">
+            <div class="logo"> <img id="P9999_LOGO" class="loginLogo" src="../../../../../assets/image/logo.png"
+                    alt="Logo" title="Logo" loading="lazy"></div>
+            <div>
+                <h1>{{appName}}</h1>
+                <p>اپ تکنسین</p>
+            </div>
+        </div>
+
+        <h2 class="title">خوش آمدید</h2>
+
+
+        <form id="loginForm" [formGroup]="loginForm" (ngSubmit)="submit()">
+            <div class="field">
+                <input pInputText formControlName="username" dir="ltr" placeholder="نام کاربری" maxlength="10"
+                    required />
+            </div>
+
+            <div class="field">
+                <p-password required formControlName="password" maxLength="50" dir="ltr" [feedback]="false"
+                    [toggleMask]="true" placeholder="کلمه عبور را وارد نمایید">
+                </p-password>
+            </div>
+
+            <div class="captcha-row">
+                <div class="captcha-box" id="captcha"> <img [src]="captcha()?.image" *ngIf="captcha"
+                        (click)="refreshCaptcha()" /></div>
+                <button type="button" class="refresh" (click)="refreshCaptcha()" style="position: absolute;z-index: 11;"
+                    aria-label="Refresh captcha">↻</button>
+            </div>
+
+            <div class="field">
+                <input pInputText formControlName="captchaCode" placeholder="کد را وارد نمایید" maxlength="5" dir="ltr"
+                    required />
+            </div>
+            <div class="actions">
+                <a class="forgot" href="#">فراموشی رمز عبور</a>
+            </div>
+
+            <button type="submit" class="btn" id="loginBtn" [disabled]="loading">
+                <span class="btn-text">ورود</span>
+                <span class="spinner" *ngIf="loading"></span>
+            </button>
+
+        </form>
+
+
+    </div>
+</div>
+
+
+<!-- <div class="login-container">
+    <div class="login-card">
+       
+        <div class="login-header">
+     
+            <img id="P9999_LOGO" class="loginLogo"
+            src="../../../../../assets/image/logo.svg" alt="Logo" title="Logo" loading="lazy">
+            <h2>ورود به سیستم</h2>
+            
+        </div>
+
+        <form [formGroup]="loginForm" (ngSubmit)="submit()">
+
+            <div class="p-field">
+
+                <input pInputText formControlName="username" dir="ltr" placeholder="نام کاربری" maxlength="10"
+                    required />
+            </div>
+
+            <div class="p-field">
+
+                <p-password 
+                required
+                formControlName="password"
+                maxLength="50"
+                dir="ltr"
+                [feedback]="false"
+                [toggleMask]="true"
+                placeholder="کلمه عبور را وارد نمایید">
+            </p-password>
+            </div>
+
+            <div class="captcha-section">
+                <img [src]="captcha()?.image" *ngIf="captcha" (click)="refreshCaptcha()" />
+
+                <button pButton type="button" icon="pi pi-refresh" class="p-button-text" (click)="refreshCaptcha()">
+                </button>
+            </div>
+
+            <div class="p-field">
+                <input pInputText formControlName="captchaCode" placeholder="کد را وارد نمایید" maxlength="5" dir="ltr"
+                    required />
+            </div>
+
+            <button pButton type="submit" label="ورود" icon="pi pi-sign-in" class="login-btn">
+            </button>
+
+        </form>
+
+    </div>
+</div> -->

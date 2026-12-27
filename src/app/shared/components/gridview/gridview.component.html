@@ -1,0 +1,70 @@
+<div class="card">
+    <p-table 
+        [columns]="columns" 
+        [value]="list" 
+        [tableStyle]="{ 'min-width': '30rem' }"
+        [rowsPerPageOptions]="[5, 10, 50]"
+        [rows]="defaultPageSize"
+        [paginator]="showPaginator" 
+        [loading]="loading"
+        currentPageReportTemplate=" ردیف {first} تا {last} از {totalRecords} "
+        [showCurrentPageReport]="true" 
+        selectionMode="single"
+        [(selection)]="selectedRow"
+        [dataKey]="dataKey"
+        [responsive]="true"
+        >
+        <ng-template pTemplate="header" let-columns >
+            <tr >
+                <td style="width: 50px;">ردیف</td>
+                <th *ngFor="let col of columns" style="min-width:100px" [width]="col.width" >
+                    {{ col.header }}
+                </th>
+            </tr>
+            <tr>
+                <th></th>
+                <th *ngFor="let col of columns">
+                    <p-columnFilter type="text" style="min-width: 250px;" [field]="col.field" [placeholder]="col.header"
+                        *ngIf="(col.isFilter || col.isFilter==undefined)"  ariaLabel="Filter Name" />
+                </th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-rowData let-columns="columns" let-i="rowIndex">
+            <tr [pSelectableRow]="rowData" [class]="getColor(rowData)" (click)="rowClick(rowData)">
+                <!-- <tr [pSelectableRow]="rowData" [style.backgroundColor]="getColor1(rowData)"> -->
+                <td>{{ i + 1 }}</td>
+                <td *ngFor="let col of columns" [attr.data-label]="col.header">
+                    <ng-container>
+                        <ng-template [ngTemplateOutlet]="(col.template)?col.template:getTemplate(col.type)"
+                            [ngTemplateOutletContext]="{ $implicit: rowData[col.field],column: col,row:rowData }"></ng-template>
+                    </ng-container>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+
+<ng-template #defaultTemplate let-rowData let-column="column">
+    {{ rowData }}
+</ng-template>
+<ng-template #numberLabel let-rowData let-column="column">
+    <span>{{ rowData |number}}</span>
+</ng-template>
+<ng-template #numberInput let-rowData let-row="row" let-column="column">
+    <input type="number" style="width: 90px;text-align: center;" [value]="(rowData===undefined)?0:rowData"
+        (change)="onInputChange($event,column,row)"  />
+</ng-template>
+<ng-template #textInput let-rowData let-column="column">
+    <input type="text" style="width: 90px;text-align: center;" [value]="rowData"
+        (change)="onInputChange($event,rowData,column)" />
+</ng-template>
+<ng-template #checkboxInput let-rowData let-row="row" let-column="column">
+    <input type="checkbox" [checked]="rowData" (input)="onCheckboxChange($event,column,row)" />
+</ng-template>
+<ng-template #removeBtn let-row="row" let-column="column">
+    <p-button icon="pi pi-times" [rounded]="true" [text]="true" severity="danger" (click)="removeRow(row)" />
+</ng-template>
+
+<ng-template #modalBtn let-row="row" let-column="column">
+    <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="danger" (click)="modalRow(row)" />
+</ng-template>

@@ -1,0 +1,24 @@
+<!-- <nav>
+  <a routerLink="/" (click)="navigatePath('/')">Home</a>
+  <a routerLink="/about" (click)="navigatePath('/about')">About</a>
+</nav>
+<p>new version</p>
+<button  (click)="addToHomeScreen()">Add to Home Screen11</button>
+<button *ngIf="updateAvailable"  (click)="forceUpdate()">update new version</button>
+<router-outlet /> -->
+
+
+<div class="base-page">
+  <img src="../assets/image/loading.gif" *ngIf="isLoading$ | async" class="loading" />
+  <a (click)="addToHomeScreen()" *ngIf="showInstallButton" class="btnInstall">نصب</a>
+  
+    <a (click)="forceUpdate()" *ngIf="updateAvailable" class="btnUpdate">به روز رسانی</a>
+  
+  
+  <router-outlet></router-outlet>
+  
+  <c-footer  *ngIf="isAuthenticated"/>
+  <div class="overLay" *ngIf="isLoading$ | async">loading</div>
+
+</div>
+<p-toast></p-toast>

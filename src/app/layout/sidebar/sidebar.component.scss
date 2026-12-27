@@ -1,0 +1,174 @@
+.submenu {
+    display: none;
+}
+
+.submenu.active {
+    display: block;
+}
+
+.menu li:hover .submenu {
+    display: block;
+}
+
+ul {
+    list-style-type: none;
+}
+
+.submenu a {
+    padding: 10px;
+    white-space: nowrap;
+}
+
+.submenu {
+    display: none;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu li.active .submenu {
+    display: block;
+}
+
+.toggle-icon {
+    margin-left: 5px;
+    transition: transform 0.3s;
+}
+
+.menu li.active .toggle-icon {
+    transform: rotate(180deg);
+}
+
+
+
+.sidebar {
+    width: 19%;
+    max-height:  calc(100vh - 20px) ;
+    background-color: red;
+    position: fixed;
+    right: 0;
+    overflow-y: auto;
+    transition: transform 0.3s ease-in-out;
+}
+
+.sidebar-header {
+    text-align: right;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 15px;
+    padding-bottom: 20px;    
+    ;
+}
+::ng-deep .p-sidebar{
+    width: 70% !important;
+    
+}
+// .sidebar-header::before{content: 'عظام';}
+
+.logo {
+    width: 100px;
+    margin-bottom: 10px;
+}
+
+.menu {
+    list-style-type: none;
+    display: contents;
+}
+
+.menu li {
+    margin: 15px 0;
+}
+
+.menu li a {
+    text-decoration: none;
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+
+}
+
+
+
+.menu li i {
+    margin-left: 10px;
+}
+
+.menu-mobile {
+    list-style-type: none;
+}
+
+a {
+    text-decoration: none
+}
+
+.main-content {
+    padding: 20px;
+    margin-right: 270px;
+    margin-top: 60px;
+}
+
+::ng-deep .p-sidebar-header {
+    display: none !important;
+}
+
+::ng-deep .p-sidebar-right {
+    height: unset !important;
+}
+
+::ng-deep .p-sidebar {
+    height: 100vh !important;
+}
+
+.menu span {
+    margin-right: 10px;
+}
+
+
+
+
+.submenu.show {
+    display: block;
+}
+
+.submenu {
+    list-style: none;
+    padding-left: 20px;
+    display: none;
+}
+
+ul {
+    list-style-type: none;
+}
+
+.versionContainer {
+    display: grid;
+    position: absolute;    
+    text-align: center;
+    bottom: 15%;
+}
+.versionContainer span{
+    font-size: 8px;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .main-content {
+        margin-right: 220px;
+    }
+}
+
+@media (max-width: 576px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-right: 0;
+        margin-top: 0;
+    }
+}

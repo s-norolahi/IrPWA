@@ -1,0 +1,30 @@
+<c-layout />
+
+<ul class="monthBox">
+    <li *ngFor="let item of yearList" [ngClass]="{activeMonth:(selectedYear==item)}" (click)="selectedYear=item;retriveTransactions(selectedAccount);">
+        {{item}}</li>
+</ul>
+<br />
+<ul class="monthBox">
+    <li *ngFor="let item of monthList" [ngClass]="{activeMonth:(selectedMonth==item.value)}"
+        (click)="selectedMonth=item.value;retriveTransactions(selectedAccount);">{{item.label}}</li>
+</ul>
+<div class="accountsOuter">
+    <div *ngFor="let item of accountList " class="accounts">
+        
+        <span>{{item.name}}</span>
+        <span style="direction: ltr;">{{(item.price>0?'+':'')}}{{ item.price |number}}</span>
+        <a (click)="retriveTransactions(item.id)">گردش</a>
+        <i *ngIf="selectedAccount==item.id" class="pi pi-arrow-right" style="font-size: .8rem"></i>
+        <i *ngIf="selectedAccount!=item.id"></i>
+    </div>
+</div>
+
+<div class="transactionOuter">
+    <div *ngFor="let item of list " class="transactionItem">
+        <span>{{item.transNo}}</span>
+        <span>{{item.registerationDate}}</span>        
+        <span>{{item.price |number}}</span>
+        <span>{{item.remain |number}}</span>
+</div>
+</div>

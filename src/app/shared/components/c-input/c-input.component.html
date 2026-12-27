@@ -1,0 +1,18 @@
+
+      <div class="form-group" [formGroup]="formGroup">
+        <label class="flaotLabel">{{ label }}</label>
+        <input   pInputText   #inp
+          [formControlName]="controlName"
+          [type]="type"
+          [placeholder]="placeholder"
+          class="form-control cInput"
+          [disabled]="disabled"
+          [maxlength]="maxlength"
+          [value]="defaultValue"
+          (click)="pickText()"
+        />
+        <div *ngIf="errorMessage" >
+          <small class="error" style="color: red;">{{errorMessage}}</small>
+        </div>
+      </div>  
+      

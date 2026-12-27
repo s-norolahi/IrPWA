@@ -1,0 +1,17 @@
+
+ <div class="form-group cDropDown" [ngClass]="{'filledValue': value != ''}">
+  <label class="flaotLabel">{{ label }}</label>
+    <p-dropdown 
+    [options]="options" 
+    [ngModel]="value"   
+    [panelStyleClass]="panelStyle"
+    class="form-control cDropDown"
+    (onChange)="onOptionChange($event)"
+    [placeholder]="placeholder"
+    [disabled]="disabled">
+    </p-dropdown>    
+  </div>
+  <div *ngIf="controlItem?.invalid && controlItem?.touched">
+    <small class="error" style="color: red;">لطفا مقدار صحیح انتخاب نمایید</small>
+</div>
+<!-- [(ngModel)]="value"  -->

@@ -1,0 +1,27 @@
+<c-layout />
+<div style="display: block; width: 100%; padding:3%;padding-bottom: 0px;">
+<app-contract-extention *ngIf="(verifyKey=='')" (setVerifyKey)="setVerifyKey($event)"></app-contract-extention>
+<app-complete-profile *ngIf="!(verifyKey=='') && !isConfirmProfile" (confirmProfile)="isConfirmProfile=true"></app-complete-profile>
+<app-contract-documents *ngIf="!isConfirmDocuments && isConfirmProfile" (confirmDocuments)="isConfirmDocuments=true"  (refuseProfile)="isConfirmProfile=false"></app-contract-documents>
+<app-contract-viewer  *ngIf="!contractAccepted && isConfirmDocuments " (contractAccepted)="onContractAccepted()" (refuseDocument)="isConfirmDocuments=false">
+</app-contract-viewer>
+
+
+<app-video-capture *ngIf="contractAccepted && !videoData" (videoReady)="onVideoReady($event)" (refuseContract)="contractAccepted=false">
+</app-video-capture>
+
+<br />
+<!-- <app-contract-pdf-preview *ngIf="videoData" [title]="'Contract Authorization'" [contractHtml]="contractHtml"
+  (confirmed)="onPdfConfirmed($event)">
+</app-contract-pdf-preview> -->
+
+<app-submit-contract *ngIf="videoData && verifyKey" [pdfData]="pdfData" [video]="videoData" [verifyKey]="verifyKey" (refuseVideo)="videoData=null">
+</app-submit-contract>
+<!-- <p *ngIf="videoSize">
+  Video size: {{videoSize}}
+</p> -->
+
+<!-- <app-submit-contract *ngIf="pdfData" [video]="videoData.video" [faceImage]="videoData.face"
+    >
+</app-submit-contract> -->
+</div>

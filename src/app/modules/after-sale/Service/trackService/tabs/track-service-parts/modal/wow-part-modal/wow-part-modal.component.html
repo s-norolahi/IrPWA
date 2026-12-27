@@ -1,0 +1,49 @@
+<div style="margin-top: 5px;">
+    <p-accordion [activeIndex]="0">
+        <p-accordionTab header="جستجو"  [(selected)]="activeTab" >
+            <form>
+                <div class="grid-container">
+                    <div class="col-12 p-fluid">
+                        <!-- <c-radio [controlItem]="searchForm.get('searchTypeId')" [options]="searchTypeList" [defaultValue]="1"/> -->
+                        <c-radio
+                        [controlItem]="searchForm.get('searchTypeId')"
+                        [options]="searchTypeList"
+                        name="searchTypeId"
+                        [defaultValue]="defaultTransTypeId"
+                      />
+                    </div>
+                    
+                    <div class="col-6 p-fluid">
+                        <c-input type="text" label="شماره سند" controlName="transNo" [formGroup]="searchForm"
+                            placeholder="شماره سند را وارد نمایید" />
+                    </div>
+                    <div class="col-6 p-fluid">
+                        <c-input type="text" label="کد قطعه" controlName="partNo" [formGroup]="searchForm"
+                            placeholder="کد قطعه را وارد نمایید" />
+                    </div>
+                    <div class="col-6 p-fluid">
+                        <c-input type="text" label="نام قطعه" controlName="partName" [formGroup]="searchForm"
+                            placeholder="نام قطعه را وارد نمایید" />
+                    </div>
+                    <div class="col-6 p-fluid"> <c-button [buttonConfig]="searchBtn" [loading]="loading"
+                            style="position: relative;top: 17px;" (click)="submitForm()" /></div>
+                </div>
+            </form>
+        </p-accordionTab>
+    </p-accordion>
+</div>
+
+<recycler [items]="partList" [itemTemplate]="partTemplate" [maxHeigh]="37"/>
+<ng-template #partTemplate let-part>
+    <div style="display: inline-block;width: 100%; text-align: right">
+        <ul class="responsive-list">
+            <li><span class="title">کد قطعه:</span>{{part.partNo}}</li>
+            <li><span class="title">قیمت:</span>{{part.price |number}}</li>
+            <li><span class="title"
+                >نام قطعه:</span>{{part.partName}}</li>                        
+            <li><c-input-number (onChange)="setQty($event,part)" [defaultValue]="1" /></li>
+            <li class="btnAddInModal"> <p-button label="افزودن" severity="primary" icon="pi pi-plus" (click)="addItemToParent(part)" /></li>
+        </ul>
+        
+    </div>
+</ng-template>

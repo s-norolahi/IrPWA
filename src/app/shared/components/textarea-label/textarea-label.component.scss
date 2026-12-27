@@ -1,0 +1,28 @@
+.cLabel{
+    display: inline-block;
+    width:100%;
+    border:1px solid rgb(141, 139, 139);   
+    border-radius: 6px;
+    text-align: right;
+    margin-bottom: 10px;
+    background: #fafafa;
+}
+
+.value{
+    display: inline-block;
+    font-size: 13px;;
+    position: relative;
+    bottom: 10px;
+}
+.title{
+    right: 10px;
+    position: relative;
+    display: block;
+    bottom: 8px;
+    background: #fff;
+    width: fit-content;
+    padding: 0 6px;
+    font-size: 11px;
+    color: #bcbcb4;
+    z-index: 1;   
+}

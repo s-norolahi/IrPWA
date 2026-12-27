@@ -1,0 +1,43 @@
+.cDatePicker {
+    width: 100%;
+    display: inline-block;
+    position: relative;    
+}
+.cDatePicker input{
+    text-align: left;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    height: 40px;
+    padding: 0 5px;
+    width: 100%;
+}
+.errorMessage{
+    display: inline;
+    position: relative;
+    top: 15px;
+    right: 14px;
+}
+::ng-deep .datepicker-outer-container{
+    position: absolute;
+    z-index: 10;
+}
+::ng-deep .datepicker-content input{
+    height: 46px !important;
+}
+.cInput{
+    margin-bottom:10px;
+    display: inline-block;
+    width: 100%;
+    
+}
+.flaotLabel{
+    right: 14px;
+    position: relative;
+    display: block;
+    top: 9px;
+    background: #fff;
+    width: fit-content;
+    padding: 0 6px;
+    font-size: 11px;
+    color: #000;
+}

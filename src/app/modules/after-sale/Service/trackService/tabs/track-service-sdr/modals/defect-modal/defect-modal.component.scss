@@ -1,0 +1,26 @@
+.repairBox{
+    display: inline-flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 2% ;
+    width: 60%;
+}
+.repairBox li{
+    list-style:  none;;
+    flex-basis: 100px;
+}
+.repairBox ul{
+    padding: 0px !important;
+    margin: 0px !important;    
+}
+.btnAdd {
+    float: left;
+    position: relative;
+    top: 25px;
+}
+::ng-deep .p-button-icon{
+    position: relative !important;
+    left: 8px !important;
+}

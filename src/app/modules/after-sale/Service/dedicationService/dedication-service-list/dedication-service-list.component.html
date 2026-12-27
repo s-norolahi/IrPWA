@@ -1,0 +1,53 @@
+<c-layout />
+<div>
+    <p-accordion [activeIndex]="-1">
+        <p-accordionTab header="جستجو" [(selected)]="activeTab">
+            <form [formGroup]="searchForm">
+                <div class="grid-container">
+                    <div class="col-6 p-fluid">
+                        <p-datePicker label="از" controlName="from" [formGroup]="searchForm"
+                            [controlItem]="searchForm.get('fromDate')" />
+                    </div>
+                    <div class="col-6 p-fluid">
+                        <p-datePicker label="تا" controlName="to" [formGroup]="searchForm"
+                            [controlItem]="searchForm.get('todate')" />
+                    </div>
+                    <div class="col-6 p-fluid">
+                        <c-dropdown formControlName="serviceTypeId" [options]="serviceTypeList"
+                            placeholder="نوع سرویس را انتخاب نمایید" label="نوع سرویس"
+                            [controlItem]="searchForm.get('serviceTypeId')">
+                        </c-dropdown>
+                    </div>
+
+                    <div class="col-6 p-fluid"> <c-button [buttonConfig]="searchBtn" [loading]="loading"
+                            style="position: relative;top: 17px;" (click)="submitForm()" /></div>
+                </div>
+            </form>
+        </p-accordionTab>
+    </p-accordion>
+    <recycler [items]="mainList" [itemTemplate]="serviceTemplate" />
+</div>
+<ng-template #serviceTemplate let-service>
+    <div class="recycle-item" [ngClass]="{'activeRow': selectedSvcId === service.svcId}">
+        <div class="grid-container  parentContainer">
+            <div class="col-6"><span class="propTitle">محصول:</span><span>{{service.product}}</span></div>
+            <div class="col-6"><span class="propTitle">نوع سرویس:</span><span>{{service.serviceType}}</span></div>
+            <div class="col-6"><span class="propTitle">شهر:</span><span>{{service.city}}</span></div>
+            <div class="col-12"><span class="propTitle">محله:</span><span>{{service.parish}}</span></div>
+            <div class="col-6"><span class="propTitle">آدرس:</span><span>{{service.address}}</span></div>
+            <div class="col-6"><span class="propTitle">تکنیسن:<span>{{service.technicianName}}</span></span>
+            </div>
+            <div class="col-12" *ngIf="!service.saved">
+
+                <c-button [buttonConfig]="pickTechnicianBtn" [loading]="loadingDedication"
+                    style="position: relative;top: 17px;" (click)="openTechnicianModal(service)" />
+                <c-button [buttonConfig]="saveBtn" [loading]="loadingDedication" style="position: relative;top: 17px;"
+                    (click)="dedicateTechnician(service)" />
+            </div>
+
+        </div>
+    </div>
+</ng-template>
+<modal-container #techContainer width="60rem" headerTitle="انتخاب تکنسنین">
+    <technicin-modal #techModal [svcId]="selectedSvcId" (placeInParent)="placeTechnician($event)" />
+</modal-container>

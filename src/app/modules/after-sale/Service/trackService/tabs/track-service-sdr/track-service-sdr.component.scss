@@ -1,0 +1,44 @@
+@use "../../../../../../../assets/styles/variables.scss" as v;
+
+.sdrPanel{
+    display: block;
+    width: 100%;
+    border: 1px solid #cccd;
+    border-radius: 5px;
+    margin-top: 8px;
+}
+.sdrHeader{
+    display: inline-block;
+    width: 100%;
+    background:v.$detail-header-color;
+    padding: 1%;
+    border-radius: 5px 5px 0px 0px;    
+    color: v.$detail-header-font-color;
+}
+.addBtn{
+    margin-right: 5px;
+    position: relative;
+    top: 4px;
+}
+
+.repairBox{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.repairBox li{
+    list-style:  none;;
+    // flex-basis: 100px;
+}
+.repairBox{
+    padding: 10px !important;    
+    margin-top: 4px !important;
+    gap: 5px;
+    padding-inline-start: 10px !important;
+    border: 1px solid v.$border-color;
+    border-radius: 5px;
+}
+.sdrHeader a:hover{
+    cursor: pointer !important;
+    
+}

@@ -1,0 +1,20 @@
+<div class="mainContent" style="position: relative;top:20px">
+
+    <form [formGroup]="form">
+        <p-datePicker label="تاریخ شروع" controlName="startDate" [formGroup]="form"
+            [controlItem]="form.get('startDate')" />
+        <p-datePicker label="تاریخ پایان" controlName="endDate" [formGroup]="form"
+            [controlItem]="form.get('endDate')" />
+        <br />
+        <c-label label="مقدار" [value]="DateDiff" />
+        <c-label *ngIf="selectedItem" label="مقدار" [value]="selectedItem.status" />
+        <c-textarea label="توضیحات" controlName="description" [formGroup]="form" placeholder="توضیحات را وارد نمایید" />
+
+        <div class="center" style="position: relative;top:20px">
+            <c-button *ngIf="!selectedItem" [buttonConfig]="saveBtn" [loading]="loading" (click)="submitForm()"
+                style="position: relative; top: 10px;" />
+            <c-button *ngIf="selectedItem && selectedItem.statusId==1 " [buttonConfig]="cancelBtn" [loading]="loading" (click)="cancelRequest()"
+                style="position: relative; top: 10px;" />
+        </div>
+    </form>
+</div>

@@ -1,0 +1,24 @@
+<form>
+    <div class="grid-container">
+        <div class="col-6 p-fluid">
+            <c-input type="text" label="عنوان" controlName="title" [formGroup]="searchForm"
+                placeholder="عنوان کد فنی را وارد نمایید" />
+        </div>   
+        <div class="col-6 p-fluid"> <c-button [buttonConfig]="searchBtn" [loading]="loading"
+            style="position: relative;top: 17px;" (click)="submitForm()" /></div>
+    </div>
+</form>
+<hr style="position: relative; top :5px;"/>
+<recycler [items]="repairList" [itemTemplate]="repTemplate" />
+<ng-template #repTemplate let-rep>
+    <div style="display: inline-block;width: 100%; text-align: right">
+        <ul class="responsive-list">            
+            <li>{{rep.title}}</li>
+            <li><c-input-number  (onChange)="setQty($event,rep)" [defaultValue]="1"/></li>            
+            <li><span>قیمت:</span>{{rep.price |number}}</li>
+            <li><c-toggle onLabel="شرکت" offLabel="مشتری" label="به عهده" (onChange)="setPaymentType($event,rep)" /></li>            
+            <li class="btnAddInModal"> <p-button  label="افزودن" severity="primary" icon="pi pi-plus"  (click)="addItemToParent(rep)"/></li>
+        </ul>
+        
+    </div>
+</ng-template>

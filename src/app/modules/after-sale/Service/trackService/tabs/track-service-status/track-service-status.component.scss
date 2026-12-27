@@ -1,0 +1,14 @@
+.infoBtn:hover {
+cursor: pointer;
+}
+.dynamicBox{
+    padding: 2%;
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 5px;
+    
+}
+.dynamicBox div{
+    width: 49%;
+}

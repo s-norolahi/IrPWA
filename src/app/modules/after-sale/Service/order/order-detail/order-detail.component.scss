@@ -1,0 +1,60 @@
+.partPanel{
+    display: block;
+    width: 100%;
+    border: 1px solid #cccd;
+    border-radius: 5px;
+    margin-top: 8px;
+}
+.partHeader{
+    display: inline-block;
+    width: 100%;
+    background: rgb(204, 200, 200);
+    padding: 1%;
+    border-radius: 5px 5px 0px 0px;    
+}
+.addBtn{
+    margin-right: 5px;
+    position: relative;
+    top: 4px;
+}
+.partBox{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;   
+}
+.partBox li{
+    list-style:  none;;
+    flex-basis: 135px;
+    padding: 10px;
+}
+.partBox{
+    padding: 0px !important;
+    
+    padding-inline-start: 0px !important;
+}
+.partHeader a:hover{
+    cursor: pointer !important;
+    
+}
+.partBoxContainer{
+    border: 1px solid #ccc;
+    padding: 5px;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    display: inline-block;width: 100%; text-align: right
+}
+
+::ng-deep .confirmBtn button{
+    background-color: green !important;
+    border-color: green !important;
+    position: relative;
+    left: 10px;
+    bottom: 20px;;
+}
+::ng-deep .cancelBtn button{
+     background-color: red !important;
+     border-color: red !important;
+     position: relative;
+     right: 10px;
+     bottom: 20px;;
+}

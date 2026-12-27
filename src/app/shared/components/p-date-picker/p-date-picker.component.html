@@ -1,0 +1,12 @@
+  <div [formGroup]="formGroup" class="cDatePicker">
+    <label class="flaotLabel">{{ label }}</label>
+    <ng-persian-datepicker>
+        <input [formControlName]="controlName" />
+    </ng-persian-datepicker>
+  
+  </div>
+  <br/>
+  <div class="errorMessage" *ngIf="controlItem?.invalid && controlItem?.touched">
+      <small class="error" style="color: red;position: relative; bottom: 10px;">لطفا مقدار صحیح انتخاب نمایید</small>
+  </div>
+ 

@@ -1,0 +1,56 @@
+<c-layout />
+<div *ngIf="!showDetailFlag">
+    <p-button icon="pi pi-plus" [rounded]="true" size="small" (click)="addNew()" class="addNewBtn" />
+    <p-accordion [activeIndex]="0">
+        <p-accordionTab header="جستجو" [(selected)]="activeTab">
+            <form [formGroup]="searchForm">
+                <div class="grid-container">
+                    <div class="col-6 p-fluid">
+                        <p-datePicker label="از" controlName="from" [formGroup]="searchForm"
+                            [controlItem]="searchForm.get('from')" />
+                    </div>
+                    <div class="col-6 p-fluid">
+                        <p-datePicker label="تا" controlName="to" [formGroup]="searchForm"
+                            [controlItem]="searchForm.get('to')" />
+                    </div>
+                    <div class="col-6 p-fluid">
+                        <c-dropdown formControlName="statusId" [options]="orderStatusList"
+                            placeholder="وضعیت را انتخاب نمایید" label="وضعیت"
+                            [controlItem]="searchForm.get('statusId')">
+                        </c-dropdown>
+                    </div>
+                    <div class="col-6 p-fluid">
+                        <c-input type="text" label="رسید" controlName="serviceNo" [formGroup]="searchForm"
+                            placeholder="رسید" />
+                    </div>
+
+                    <div class="col-6 p-fluid"> <c-button [buttonConfig]="searchBtn" [loading]="loading"
+                            style="position: relative;top: 17px;" (click)="submitForm()" /></div>
+                </div>
+            </form>
+        </p-accordionTab>
+    </p-accordion>
+    <recycler [items]="mainList" [itemTemplate]="mainTemplate" />
+</div>
+<div class="center" *ngIf="showDetailFlag">
+    <div class="toolBar">
+        <back-button (parentClick)="backBtnClick();" />
+        <div style="display: inline-block;" >
+            <h4 class="headerTitle" >شماره سفارش:{{selectedItem && selectedItem.orderNo}}</h4>
+        </div>
+    </div>
+    <order-detail #detail (backToList)="backToList()" [selectedItem]="selectedItem" (backClick)="showDetailFlag=false" [currentOrderId]="selectedRowId"
+        *ngIf="showDetailFlag" />
+</div>
+
+
+<ng-template #mainTemplate let-row>
+    <div class="recycle-item" [ngClass]="{'activeRow': selectedRowId === row.orderId}">
+        <div class="grid-container  parentContainer" (click)="showDetail(row)">
+            <div class="col-6"><span class="propTitle">سفارش:</span><span>{{row.orderNo}}</span></div>
+            <div class="col-6"><span class="propTitle">وضعیت:</span><span>{{row.orderStatus}}</span></div>
+            <div class="col-6"><span class="propTitle">نوع سفارش:</span><span>{{row.orderType}}</span></div>
+            <div class="col-6"><span class="propTitle">تاریخ:</span><span>{{row.orderDate}}</span></div>
+        </div>
+    </div>
+</ng-template>

@@ -1,0 +1,85 @@
+<div class="mainContent" style="padding: 10px 10px;">    
+    <div *ngIf="selectedItem && !showSaveBtn" class="grid-container">
+        <div class="col-6">
+            <c-label label="تاریخ سفارش" [value]="selectedItem.orderDate" />
+        </div>
+        <div class="col-6">
+            <c-label label="وضعیت سفارش" [value]="selectedItem.orderStatus" />
+        </div>
+        <div class="col-6">
+            <c-label label="نوع سفارش" [value]="selectedItem.orderType" />
+        </div>
+        <div class="col-6">
+            <c-label label="شماره سرویس" [value]="selectedItem.serviceNo" />
+        </div>
+    </div>
+
+
+    <form [formGroup]="form" *ngIf="showSaveBtn">
+        <div class="grid-container">
+            <div class="col-6">
+                <c-dropdown formControlName="orderTypeId" [options]="orderTypeList"
+                    placeholder="نوع سفارش را انتخاب نمایید" label="نوع سفارش" [controlItem]="form.get('orderTypeId')"
+                    (changeFromParent)="changeOrderType($event)">
+                </c-dropdown>
+            </div>
+            <div class="col-6">
+                <c-input type="text" label="شماره سرویس" controlName="serviceNo" [formGroup]="form"
+                    placeholder="شماره سرویس" />
+            </div>
+        </div>
+    </form>
+    <div class="partPanel">
+        <div class="partHeader">
+            <label class="rightFloat">جزییات سفارش</label>
+            <a class="leftFloat" *ngIf="showConfirmCancelBtn || showSaveBtn" (click)="showPartModal()">افزودن<i
+                    class="pi pi pi-plus addBtn"></i></a>
+        </div>
+        <recycler [items]="partList" [itemTemplate]="partTemplate" [maxHeigh]="45" />
+    </div>
+    <div class="DetailtoolBar">
+        <c-button [buttonConfig]="saveBtnConfig" (btnClick)="submit()" *ngIf="showSaveBtn"
+            [disabled]="(!form.valid || partList.length==0)" />
+        <div *ngIf="showConfirmCancelBtn">
+            <c-button [buttonConfig]="confirmBtnConfig" (btnClick)="confirm()" />
+            <c-button [buttonConfig]="cancelBtnConfig" (btnClick)="cancel()" />
+        </div>
+    
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<ng-template #partTemplate let-part>
+    <div class="partBoxContainer">
+        <ul class="partBox" style="padding-inline-start: 0px">
+            <li><span>کد:</span>{{part.partNo}}</li>
+            <li><span>نام:</span>{{part.partName}}</li>
+            <li>
+                <div *ngIf="!(showConfirmCancelBtn || showSaveBtn)"><span>تعداد:</span>{{part.qty}}<span>عدد</span>
+                </div>
+                <c-input-number (onChange)="setQty($event,part)" [defaultValue]="part.qty"
+                    *ngIf="showConfirmCancelBtn || showSaveBtn" />
+            </li>
+            <li><span>قیمت:</span>{{part.price |number}}</li>
+        </ul>
+
+        <div *ngIf="showConfirmCancelBtn">
+            <a (click)="removeItem(part)"><i class="pi pi-trash" style="color: red;"></i></a>
+            <a (click)="ModifyItem(part)"><i class="pi pi-save" style="color: green;float: left;"></i></a>
+        </div>
+
+    </div>
+</ng-template>
+
+<modal-container #partContainer width="60rem" headerTitle="انتخاب قطعه">
+    <order-part-modal #partModal (placeInParent)="placePart($event)" />
+</modal-container>

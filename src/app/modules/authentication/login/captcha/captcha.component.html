@@ -1,0 +1,24 @@
+<div style="position: relative;" >
+  <form [formGroup]="captchaForm"  >
+    <input pInputText   formControlName="DNTCaptchaInputText" type="text"  class="form-control" id="captcha" dir="ltr"  placeholder="کد امنیتی"/>
+  </form>
+  <ng-container *ngIf="captchaImageUrl">
+    <div  style="height: 38px" class="w-25 position-relative">
+
+     
+
+      <img [ngSrc]="captchaImageUrl" fill="true" alt="DNTCaptcha image" priority="true" (click)="loadNewCaptcha()"
+        class="captchaImage" />
+        
+      
+      </div>
+      <span (click)="loadNewCaptcha()" class="pi pi-refresh refreshBtn" 
+  ></span>
+  
+        
+        
+        
+ 
+  </ng-container>
+</div>
+

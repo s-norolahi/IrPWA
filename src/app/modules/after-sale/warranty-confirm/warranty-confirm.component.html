@@ -1,0 +1,28 @@
+<c-layout />
+<p-accordion [activeIndex]="0">
+    <p-accordionTab header="جستجو" [(selected)]="activeTab">
+        <form [formGroup]="searchForm">
+        <div class="grid-container">
+            <div class="col-6 p-fluid">
+                <p-datePicker label="از" controlName="from" [formGroup]="searchForm"
+                    [controlItem]="searchForm.get('from')" />
+            </div>
+            <div class="col-6 p-fluid">
+                <p-datePicker label="تا" controlName="to" [formGroup]="searchForm"
+                    [controlItem]="searchForm.get('to')" />
+            </div>
+            
+            <div class="col-6 p-fluid"> <c-button [buttonConfig]="searchBtn" [loading]="loading"
+                    style="position: relative;top: 17px;" (click)="submitForm()" /></div>
+        </div>
+    </form>
+    </p-accordionTab>
+</p-accordion>
+<recycler [items]="uniqueIdList" [itemTemplate]="mainTemplate" />
+<ng-template #mainTemplate let-item>    
+    <div class="grid-container recycle-item  parentContainer"  [ngClass]="{'activeRow': selectedId === item}">
+       
+        <div class="col-6" *ngFor="let itm of filteredList(item)" (click)="selectedId=item"><span class="propTitle">{{itm.keyName}}:</span><span>{{itm.keyValue}}</span></div>
+              
+    </div>
+</ng-template>

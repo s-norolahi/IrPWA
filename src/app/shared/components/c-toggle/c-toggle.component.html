@@ -1,0 +1,10 @@
+<div class="toggle">
+    <span>{{label}}:</span>
+    <p-toggleButton 
+    [(ngModel)]="checked" 
+    [onLabel]="onLabel" 
+    [offLabel]="offLabel"
+    (ngModelChange)="onValueChange($event)"
+    />
+</div>
+

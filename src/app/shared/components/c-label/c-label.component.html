@@ -1,0 +1,6 @@
+<div class="cLabel">
+    <span class="title">{{label}}:</span>
+    <span *ngIf="!isCurrency" class="value">{{value}}</span>
+    <span *ngIf="isCurrency" class="value">{{value | number}}</span>
+
+</div>

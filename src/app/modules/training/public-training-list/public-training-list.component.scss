@@ -1,0 +1,14 @@
+.twoColumn{
+    flex-direction: row !important;
+}
+.twoColumn .col-6{
+    flex: 0 0 50%  !important;
+}
+.twoColumn span{
+    direction: rtl;;
+}
+.rightFlex{
+    display: flex;
+    flex-direction: row-reverse;;
+    justify-content: flex-end;
+}

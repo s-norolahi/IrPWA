@@ -1,0 +1,36 @@
+<form [formGroup]="form">
+
+    <c-input type="text" label="قطر دودکش" controlName="chimneyDiameter" [formGroup]="form" placeholder="قطر دودکش" />
+    <c-input type="text" label="ارتفاع دودکش" controlName="chimneyHeight" [formGroup]="form"
+        placeholder="ارتفاع دودکش" />
+    <c-input type="text" label="طول افقی" controlName="horizentalLength" [formGroup]="form" placeholder="طول افقی" />
+    <c-input type="text" label="تعداد زانو" controlName="kneeyQty" [formGroup]="form" placeholder="تعداد زانو" />
+    <c-input type="text" label="فاصله A" controlName="distanceA" [formGroup]="form" placeholder="فاصله A" />
+    <c-input type="text" label="فاصله B" controlName="distanceB" [formGroup]="form" placeholder="فاصله B" />
+    <c-input type="text" label="فاصله C" controlName="distanceC" [formGroup]="form" placeholder="فاصله C" />
+    <c-input type="text" label="فاصله D" controlName="distanceD" [formGroup]="form" placeholder="فاصله D" />
+    <c-input type="text" label="فاصله E" controlName="distanceE" [formGroup]="form" placeholder="فاصله E" />
+    <c-input type="text" label="متراژ" controlName="metraj" [formGroup]="form" placeholder="متراژ" />
+    <p-datePicker label="تاریخ تعویض" controlName="changeDate" [formGroup]="form"
+        [controlItem]="form.get('changeDate')" />
+    <p-datePicker label="تاریخ نصب" controlName="installDate" [formGroup]="form"
+        [controlItem]="form.get('installDate')" />
+    <c-dropdown formControlName="chimneyTypeId" [options]="chimneyTypeList" [above]="true"
+        placeholder="نوع دودکش را انتخاب نمایید" label="نوع دودکش" [controlItem]="form.get('chimneyTypeId')">
+    </c-dropdown>
+    <c-dropdown formControlName="useTypeId" [options]="usedTypeList" [above]="true"
+        placeholder="نوع استفاده را انتخاب نمایید" label="نوع استفاده" [controlItem]="form.get('useTypeId')">
+    </c-dropdown>
+    <c-dropdown formControlName="installPlaceId" [options]="installPlaceList" [above]="true"
+        placeholder="محل نصب را انتخاب نمایید" label="محل نصب" [controlItem]="form.get('installPlaceId')">
+    </c-dropdown>  
+    <c-dropdown formControlName="capTypeId" [options]="capTypeList" [above]="true"
+        placeholder="نوع کلاهک را انتخاب نمایید" label="نوع کلاهک" [controlItem]="form.get('capTypeId')">
+    </c-dropdown>
+    <c-dropdown formControlName="panelTypeId" [options]="panelTypeList" [above]="true"
+        placeholder="نوع سیستم گرمایشی را انتخاب نمایید" label="نوع سیستم گرمایشی"
+        [controlItem]="form.get('panelTypeId')">
+    </c-dropdown>
+ 
+
+</form>

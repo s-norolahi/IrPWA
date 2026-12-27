@@ -1,0 +1,74 @@
+<div class="partPanel">
+    <div class="partHeader">
+        <label class="rightFloat">منتظر</label>
+        <a class="leftFloat" (click)="showwaitingModal()">افزودن<i class="pi pi pi-plus addBtn"></i></a>
+    </div>
+    <recycler [items]="waitingPartList" [itemTemplate]="waitingPartTemplate" />
+</div>
+
+<div class="partPanel">
+    <div class="partHeader">
+        <label class="rightFloat">گارانتی</label>
+        <a class="leftFloat" (click)="showWarrantyModal()">افزودن<i class="pi pi pi-plus addBtn"></i></a>
+    </div>
+    <recycler [items]="warrantyPartList" [itemTemplate]="warrantyPartTemplate" />
+</div>
+
+<div class="partPanel">
+    <div class="partHeader">
+        <label class="rightFloat">غیر گارانتی</label>
+        <a class="leftFloat" (click)="showOutOfWarrantyModal()">افزودن<i class="pi pi pi-plus addBtn"></i></a>
+    </div>
+    <recycler [items]="outOfWarrantyPartList" [itemTemplate]="outOfWarrantyPartTemplate" />
+</div>
+
+
+
+<modal-container #wowContainer width="60rem" [headerTitle]="partModalTitle">
+    <wow-part-modal #wowModal [svcId]="currentSvcId" [partWarrantyTypeId]="partWarrantyTypeId" (placeInParent)="placeWowPart($event)"/>
+</modal-container>
+<modal-container #waitingContainer width="60rem" [headerTitle]="partModalTitle">
+    <waiting-part-modal #waitingModal [svcId]="currentSvcId"  (placeInParent)="placeWaitingPart($event)"/>
+</modal-container>
+
+
+<ng-template #waitingPartTemplate let-part>
+    <div style="display: inline-block;width: 100%; text-align: right">
+        <ul class="partBox" style="padding-inline-start: 0px">
+            <li><span>سفارش:</span>{{part.orderNo}}</li>
+            <li><span>کد:</span>{{part.partNo}}</li>
+            <li><span>نام:</span>{{part.partName}}</li>
+            <li><span>تعداد:</span>{{part.qty}}<span>عدد</span></li>
+            <li><span>وضعیت:</span>{{part.status}}</li>
+            <li><a class="leftFloat" (click)="removeWaitingPart(part)"><i class="pi pi-trash"
+                        style="color: red;"></i></a></li>
+        </ul>
+    </div>
+</ng-template>
+
+<ng-template #warrantyPartTemplate let-part>
+    <div style="display: inline-block;width: 100%; text-align: right">
+        <ul class="partBox" style="padding-inline-start: 0px">
+            <li><span>سند:</span>{{part.transNo}}</li>
+            <li><span>کد:</span>{{part.partNo}}</li>
+            <li><span>نام:</span>{{part.partName}}</li>
+            <li><span>تعداد:</span>{{part.qty}}<span>عدد</span></li>
+            <li><span>قیمت:</span>{{part.price |number}}</li>
+            <li><a class="leftFloat" (click)="removeWarrantyPart(part)"><i class="pi pi-trash"
+                        style="color: red;"></i></a></li>
+        </ul>
+    </div>
+</ng-template>
+<ng-template #outOfWarrantyPartTemplate let-part>
+    <div style="display: inline-block;width: 100%; text-align: right">
+        <ul class="partBox" style="padding-inline-start: 0px">
+            <li><span>سند:</span>{{part.transNo}}</li>
+            <li><span>کد:</span>{{part.partNo}}</li>
+            <li><span>نام:</span>{{part.partName}}</li>
+            <li><span>تعداد:</span>{{part.qty}}<span>عدد</span></li>
+            <li><span>قیمت:</span>{{part.price |number}}</li>
+            <li><a class="leftFloat" (click)="removeOutOfWarrantyPart(part)"><i class="pi pi-trash"
+                        style="color: red;"></i></a></li>
+        </ul>
+    </div>
+</ng-template>

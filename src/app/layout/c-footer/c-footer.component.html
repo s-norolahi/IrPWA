@@ -1,0 +1,7 @@
+<div class="footer">
+    <div class="footerMenu">
+            <a><i class="pi pi-book"  [ngClass]="{'active':(selecterMenu==1)}" (click)="selecterMenu=1;redirectToLms();"></i></a>
+            <a><i class="pi pi-wrench"  [ngClass]="{'active':(selecterMenu==2)}" (click)="selecterMenu=2;redirectToAfterSale();"></i></a>
+            <a><i class="pi pi-user"  [ngClass]="{'active':(selecterMenu==3)}" (click)="selecterMenu=3;redirectToProfile();"></i></a>
+    </div>    
+</div>

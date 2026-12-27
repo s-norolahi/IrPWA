@@ -1,0 +1,18 @@
+<div class="inputNumber" >
+    <p-inputNumber 
+    [(ngModel)]="defaultValue"
+    [showButtons]="true"
+    buttonLayout="horizontal"
+    inputId="horizontal"
+    spinnerMode="horizontal"
+    [step]="1"
+    [min]="0" 
+    decrementButtonClass="p-button-danger"
+    incrementButtonClass="p-button-success"
+    incrementButtonIcon="pi pi-plus"
+    decrementButtonIcon="pi pi-minus"
+    (ngModelChange)="onValueChange($event)"
+    />  
+    
+</div>
+

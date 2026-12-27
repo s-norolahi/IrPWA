@@ -1,0 +1,58 @@
+<c-layout />
+<div *ngIf="!showDetailFlag">
+   
+    <p-accordion [activeIndex]="0">
+        <p-accordionTab header="جستجو" [(selected)]="activeTab">
+            <form [formGroup]="searchForm">
+            <div class="grid-container">
+                <div class="col-6 p-fluid">
+                    <p-datePicker label="از" controlName="from" [formGroup]="searchForm"
+                        [controlItem]="searchForm.get('from')" />
+                </div>
+                <div class="col-6 p-fluid">
+                    <p-datePicker label="تا" controlName="to" [formGroup]="searchForm"
+                        [controlItem]="searchForm.get('to')" />
+                </div>
+                <div class="col-6 p-fluid">
+                    <c-dropdown formControlName="statusId" [options]="statusList"
+                        placeholder="وضعیت را انتخاب نمایید" label="وضعیت" [controlItem]="searchForm.get('statusId')"
+                        >
+                    </c-dropdown>
+                </div>
+                <div class="col-6 p-fluid">
+
+                    <c-dropdown formControlName="payTypeId" [options]="payTypeList"
+                        placeholder="نوع پرداخت را انتخاب نمایید" label="نوع پرداخت" [controlItem]="searchForm.get('payTypeId')"
+                        >
+                    </c-dropdown>
+                </div>
+                <div class="col-6 p-fluid">
+                    <c-input type="text" label="شماره سند" controlName="voucherNo" [formGroup]="searchForm"
+                        placeholder="شماره سند" />
+                </div>
+                <div class="col-6 p-fluid"> <c-button [buttonConfig]="searchBtn" [loading]="loading"
+                        style="position: relative;top: 17px;" (click)="submitForm()" /></div>
+            </div>
+        </form>
+        </p-accordionTab>
+    </p-accordion>
+    <recycler [items]="list" [itemTemplate]="mainTemplate" />
+</div>
+<ng-template #mainTemplate let-item>
+    <div class="grid-container recycle-item  parentContainer"  [ngClass]="{'activeRow': selectedId === item.id}">
+        <div class="col-6"><span class="propTitle">شماره سند:</span><span>{{item.voucherNo}}</span></div>
+        <div class="col-6"><span class="propTitle">وضعیت:</span><span>{{item.status}}</span></div>
+        <div class="col-6"><span class="propTitle">تاریخ سند:</span><span>{{item.transDate}}</span></div>        
+        <div class="col-6"><span class="propTitle">مبلغ سفارش:</span><span>{{item.orderPrice |number}}</span></div>
+        <div class="col-6"><span class="propTitle">مبلغ پرداخت شده:</span><span>{{item.paiedPrice |number}}</span></div>
+        <div class="col-6"><span class="propTitle">مانده سفارش:</span><span>{{item.orderPrice-item.paiedPrice |number}}</span></div>
+        <div class="col-6"> <p-button icon="pi pi-plus" [rounded]="true" size="small" (click)="addNew(item)" /></div>
+    </div>
+</ng-template>
+<div class="center" *ngIf="showDetailFlag">
+    <div class="toolBar">
+        <back-button (parentClick)="showDetailFlag=false" />        
+    </div>
+    <agent-voucher-detail #detail  [selectedItem]="selectedItem"  (backToList)="backToList()"
+    *ngIf="showDetailFlag" />
+</div>

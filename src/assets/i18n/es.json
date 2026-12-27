@@ -1,0 +1,17 @@
+{
+  "contains": "شامل",
+  "notContains": "شامل نیاشد",
+  "equals": "برابر",
+  "notEquals": "برابر نباشد",
+  "startsWith": "شروع با",
+  "endsWith": "پایان با",
+  "is": "هست",
+  "isNot": "نیست",
+  "before": "قبل",
+  "after": "بعد",
+  "dateIs": "تاریخ",
+  "dateIsNot": "تاریخ نیست",
+  "clear": "پاک کردن",
+  "apply": "اعمال",
+  "noFilter":"بدون فیلتر"
+}

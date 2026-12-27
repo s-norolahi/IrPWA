@@ -1,0 +1,45 @@
+.p-toast {
+  max-width: calc(100vw - 40px) !important;
+}
+
+.overLay {
+  display: inline-block;
+  height: 91vh;
+  width: 100%;
+  background-color: #cfcfcf;
+  opacity: 0.2;
+  position: absolute;
+  top: 52px;
+  z-index: 9999;
+}
+
+.loading {
+  position: absolute;
+  left: 46%;
+  top: 30%;
+  z-index: 9999;
+}
+
+.btnInstall {
+  position: absolute;
+  right: 44%;
+  font-weight: bold;
+  z-index: 9999;
+  background: red;
+  top: 9px;
+  padding: 4px 14px;
+  border-radius: 8px;
+  color: #fff;
+}
+
+.btnUpdate {
+  position: absolute;
+  right: 44%;
+  font-weight: bold;
+  z-index: 9999;
+  background: red;
+  top: 9px;
+  padding: 4px 14px;
+  border-radius: 8px;
+  color: #fff;
+}

@@ -1,0 +1,33 @@
+<div class="mainContent mainContent-voucher">
+
+    <form [formGroup]="form">
+        <c-dropdown formControlName="payTypeId" [options]="payTypeList" placeholder="نوع پرداخت  را انتخاب نمایید"
+            label="نوع پرداخت" [controlItem]="form.get('payTypeId')">
+        </c-dropdown>
+        <c-dropdown formControlName="accountTypeId" [options]="accountTypeList" placeholder="حساب  را انتخاب نمایید"
+            label="نوع حساب" [controlItem]="form.get('accountTypeId')">
+        </c-dropdown>
+        <c-dropdown formControlName="bankId" [options]="bankList" placeholder="بانک  را انتخاب نمایید" label="نوع بانک"
+            [controlItem]="form.get('bankId')">
+        </c-dropdown>
+        <p-datePicker label="تاریخ واریز" controlName="depositDate" [formGroup]="form"
+                        [controlItem]="form.get('depositDate')" />
+        <c-input type="text" label="نام سند" controlName="voucherName" [formGroup]="form"
+            placeholder="نام سند را وارد نمایید" />
+        <c-input type="text" label="شماره فیش" controlName="billNo" [formGroup]="form"
+            placeholder="شماره فیش  را وارد نمایید" />
+        <c-input type="number" label="مبلغ" controlName="price" [formGroup]="form" placeholder="مبلغ  را وارد نمایید" />
+        <c-input type="text" label="شماره سند" controlName="transNo" [formGroup]="form"
+            placeholder="شماره سند  را وارد نمایید" />
+        <c-input type="text" label="شماره سفارش" controlName="orderNo" [formGroup]="form"
+            placeholder="شماره سفارش  را وارد نمایید" />
+        <s-uploader [config]="uploaderConfig" (sendToParent)="setFactorImage($event)"
+            (clearFromParent)="form.get('factorImage')?.setValue('')" (downloadFromParent)="showFactorImage($event)" />
+        <small *ngIf="form.controls['factorImage'].errors && form.touched" class="error" style="color: red;">لطفا فایل
+            صحیح انتخاب نمایید</small>
+    </form>
+    <div class="center" >
+        <c-button [buttonConfig]="saveBtn" [loading]="loading" (click)="submitForm()"
+             />
+    </div>
+</div>

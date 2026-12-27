@@ -1,0 +1,28 @@
+export enum EndPoints{    
+    ACCOUNT='account',    
+    PRODUCTMODEL='productModel',
+    SERIAL='serial',
+    REGISTERSERVICE='registerService',
+    TRACKSERVICE='trackService',
+    SDR='sdr',    
+    COMPLETEDOCUMENTS='CompleteDocument',
+    PART='part',
+    BASEINFO='baseInfo',
+    CUSTOMER='Customer',
+    PARTORDER="PartOrder",
+    DEDICATIONSERVICE="DedicationService",
+    TECHNICIAN="technician",
+    NEWS='news',
+    VOUCHER='voucher',
+    VACATION='vacation',
+    WALLET='wallet',
+    DASHBOARD='dashboard',
+    PROFILE='profile',
+    WARRANTYCONFIRM='warrantyConfirm',
+    TECH_CONTRACT="TechContract",
+    TECH_CONTRACT_GETCODE="TechContract",
+    
+    AGENT_LETTER_TYPE="AgentLetterType",
+    TRAINING="training",
+
+}

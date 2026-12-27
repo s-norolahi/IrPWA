@@ -1,0 +1,53 @@
+<div class="video-auth-container">
+
+  <div class="headerStatus">
+    <span class="status"><strong>وضعیت:</strong> {{ status }}</span>
+    <span *ngIf="speech()">متن زیر رو تکرار کنید.</span>
+  </div>
+
+  <p *ngIf="speech()" class="speech">{{speech()}}</p>
+  <!-- <p class="instruction"><strong>دستورالعمل:</strong> {{ instruction }}</p> -->
+
+  <!-- Live camera area -->
+  <div class="camera-wrapper" *ngIf="!recordingFinished">
+    <video #videoEl autoplay playsinline muted class="live-video"></video>
+    <canvas #canvasEl class="overlay-canvas"></canvas>
+  </div>
+
+  <div class="liveness-checks" style="background: rgba(0,0,0,0.6); color: white; padding: 10px; border-radius: 8px;"
+    *ngIf="!recordingFinished">
+    <p>داخل کادر: {{ faceInsideCircle ? '✅' : '❌' }}</p>
+    <p>حرکت به چپ: {{ movedLeft ? '✅' : '❌' }}</p>
+    <p>حرکت به راست: {{ movedRight ? '✅' : '❌' }}</p>
+  </div>
+
+  <!-- Recording controls -->
+  <div class="actions" *ngIf="!recordingFinished">
+    <button type="button" (click)="startRecording()" [disabled]="!isCameraReady || isRecording || !livenessPassed">
+      آغاز ضبط
+    </button>
+
+    <button type="button" (click)="stopRecording()" [disabled]="!isRecording">
+      توقف ضبط
+    </button>
+    <button type="button" (click)="prevStep()">مرحله قبل</button>
+  </div>
+
+  <!-- Preview -->
+  <div *ngIf="recordingFinished" class="preview-section">
+
+    <video #previewEl controls class="preview-video" style="height: 50vh">
+      <source [src]="recordedVideoUrl!" type="video/webm" />
+      مرورگر شما قابلیت پخش فیلم ضبظ شده را ندارد.
+    </video>
+
+    <div class="actions" >
+      <button type="button" (click)="retake()">ضبط دوباره</button>
+      <!-- <button type="button" (click)="sendToBackend()" [disabled]="isUploading">
+        {{ isUploading ? 'Uploading...' : 'Send to Backend' }}
+      </button> -->
+      <button type="button" (click)="nextStep()">تایید</button>
+      
+    </div>
+  </div>
+</div>

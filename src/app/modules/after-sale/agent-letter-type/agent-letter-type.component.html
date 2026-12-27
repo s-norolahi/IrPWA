@@ -1,0 +1,43 @@
+<div *ngIf="letterTypeList()" class="layoutContainer">
+    <p class="center"><b>مدارک من</b></p>
+    <div *ngFor="let item of letterTypeList()" class="showImageContainer">
+        <div class="fullWidth">
+            <s-uploader *ngIf="item.statusId==1" [config]="getUploaderConfig(item)"
+                (sendToParent)="setTempFile($event,item.id)" (downloadFromParent)="showImage($event)"
+                (clearFromParent)="clearTempFile(item.id)">
+            </s-uploader>
+
+
+
+
+
+
+            <ul class="info-list">
+                <li *ngIf="item.statusId>1">
+                    <b>{{item.title}}</b>
+                </li>
+                <li *ngIf="item.statusId>1">
+                    <a (click)="showImage(item.id)" title="مشاهده" class="showImage"><img
+                            src="../../../../assets/image/gallery.png"></a>
+                </li>
+                <li>
+                    <p><b>وضعیت:</b> {{ statusTitle(item.statusId) }}</p>
+                </li>
+                <li>
+                    <p><b>تاریخ ثبت:</b> {{ item.createdDate }}</p>
+                </li>
+                <li>
+                    <p><b>تاریخ ویرایش:</b> {{ item.modifiedDate }}</p>
+                </li>
+                <li *ngIf="item.statusId == 1" class="button-item">
+                    <c-button [buttonConfig]="saveBtnConfig" (btnClick)="sendToApi(item)" [loading]="item.loading">
+                    </c-button>
+                </li>
+            </ul>
+        </div>
+
+
+
+
+    </div>
+</div>

@@ -1,0 +1,16 @@
+<div class="scanner-container">
+  <!-- <button (onClick)="toggleScanner()" class="qrCodeBtn">
+  <img  alt="QR Code" style="width: 24px; height: 24px;" />  
+  </button> -->
+
+  <p-button (onClick)="toggleScanner()" class="qrCodeBtn" >
+</p-button>  
+
+  <div *ngIf="scannerEnabled" class="scanner">
+    <zxing-scanner (scanSuccess)="onScanSuccess($event)" [formats]="allowedFormats">
+    </zxing-scanner>
+  </div>
+</div>
+<modal-container #scannerContainer width="40rem">
+
+</modal-container>

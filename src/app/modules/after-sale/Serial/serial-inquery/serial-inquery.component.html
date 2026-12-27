@@ -1,0 +1,15 @@
+<c-layout />
+<div class="mainContent  center">
+    <form [formGroup]="form">
+        <c-input type="text" label="سریال" controlName="serialNumber" [formGroup]="form"
+        placeholder="سریال را وارد نمایید" />
+        <a style="position: absolute;right: 90%;top: 30px;" (click)="openQrCode()"><i
+            class="pi pi pi-qrcode"></i></a>
+        <c-button  [buttonConfig]="saveBtn" [loading]="loading" (click)="submitForm()"
+        style="position: relative; top: 10px;" />
+    </form>  
+    <p>{{inqueryResult}}</p>  
+</div>
+<modal-container #scannerContainer width="40rem">
+    <app-qr-scanner #qrScanner (sendToParent)="readSerialNo($event)" />
+</modal-container>

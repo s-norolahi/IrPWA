@@ -1,0 +1,21 @@
+<div class="form-group" >
+    <label class="flaotLabel">{{ label }}</label>            
+    <p-autoComplete
+     [disabled]="disabled"
+     [panelStyleClass]="panelStyle"
+     [showClear]="true"
+     [suggestions]="filteredList"
+     (completeMethod)="filterList($event)"
+     [(ngModel)]="selectedName"
+     (onSelect)="setSelectedItem($event.value)"
+     (change)="onChange()"
+     (onClear)="clearAc()"
+     optionLabel="name" />
+     <div [formGroup]="formGroup">
+        <input type="text" style="display: none;" [formControlName]="controlName" [ngModel]="selectedCode" readonly/>
+     </div>
+     
+    <div *ngIf="errorMessage">
+        <small class="error" style="color: red;">{{errorMessage}}</small>
+    </div>
+</div>

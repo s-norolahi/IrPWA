@@ -1,0 +1,41 @@
+
+.login-container {
+  background-color: rgb(254, 254, 255);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.1);
+    display: block;
+    width: 100%;
+    width: 400px;
+    max-width: 600x;
+    text-align: center;
+    position: relative;
+    margin: 0 auto;
+    top: 18%;
+  }
+  input{
+    width: 80%;
+    margin-bottom: 10px;
+  }
+  ::ng-deep .btnLogin button{
+    margin-top: 10px !important;
+  }
+  ::ng-deep .btnLogin span{
+    color: #fff !important;
+  }
+  ::ng-deep.baseBtn button{
+    padding: 10px;
+    min-width: 100px;
+    border-radius: 20px;
+  }
+  .btnSms{
+    margin-right: 5px;
+  }
+  ::ng-deep.p-inputwrapper{
+    width: 80% !important;;
+  }
+  ::ng-deep.p-inputwrapper input{
+    width: 100%;
+    text-align: left;
+    direction: ltr;
+  }

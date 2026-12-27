@@ -1,0 +1,164 @@
+<div class="contract-container">
+
+  <header class="contract-header">
+    <div class="logo-area">
+      <ng-content select="[company-logo]"></ng-content>
+    </div>
+
+    <div class="title-area">
+      <h1>قرارداد همکاری شرکتی</h1>
+
+      <div class="meta">
+        <span>شماره قرارداد: {{ contract.contractNumber }}</span>
+        <span>تاریخ: {{ contract.contractDate }}</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="intro">
+    <p>
+      این قرارداد فی‌مابین شرکت
+      <strong>{{ contract.companyAName }}</strong>
+      به شماره ثبت
+      <strong>{{ contract.companyARegistrationNo }}</strong>
+      و شناسه ملی
+      <strong>{{ contract.companyANationalId }}</strong>
+      به نمایندگی
+      <strong>{{ contract.companyARepresentative }}</strong>
+      در سمت
+      <strong>{{ contract.companyAPosition }}</strong>
+      که از این پس «طرف اول» نامیده می‌شود،
+      و شرکت
+      <strong>{{ contract.companyBName }}</strong>
+      به شماره ثبت
+      <strong>{{ contract.companyBRegistrationNo }}</strong>
+      و شناسه ملی
+      <strong>{{ contract.companyBNationalId }}</strong>
+      به نمایندگی
+      <strong>{{ contract.companyBRepresentative }}</strong>
+      در سمت
+      <strong>{{ contract.companyBPosition }}</strong>
+      که از این پس «طرف دوم» نامیده می‌شود،
+      مطابق مفاد زیر منعقد گردید.
+    </p>
+  </section>
+
+  <section>
+    <h2>ماده ۱ - موضوع قرارداد</h2>
+
+    <p>{{ contract.contractSubject }}</p>
+  </section>
+
+  <section>
+    <h2>ماده ۲ - مدت قرارداد</h2>
+
+    <p>
+      مدت قرارداد از تاریخ
+      <strong>{{ contract.startDate }}</strong>
+      تا تاریخ
+      <strong>{{ contract.endDate }}</strong>
+      تعیین می‌گردد.
+    </p>
+  </section>
+
+  <section>
+    <h2>ماده ۳ - مبلغ قرارداد</h2>
+
+    <p class="amount">
+      مبلغ کل قرارداد:
+      <strong>{{ contract.contractAmount }} ریال</strong>
+    </p>
+
+    <p>{{ contract.paymentTerms }}</p>
+  </section>
+
+  <section>
+    <h2>ماده ۴ - تعهدات طرف اول</h2>
+
+    <ol>
+      <li>همکاری لازم جهت اجرای قرارداد را فراهم نماید.</li>
+      <li>اطلاعات و مستندات مورد نیاز را ارائه نماید.</li>
+      <li>پرداخت‌ها را مطابق مفاد قرارداد انجام دهد.</li>
+      <li>از اقدامات مغایر با اجرای قرارداد خودداری نماید.</li>
+      <li>dfgfdg.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>ماده ۵ - تعهدات طرف دوم</h2>
+
+    <ol>
+      <li>خدمات موضوع قرارداد را با کیفیت مناسب ارائه نماید.</li>
+      <li>زمان‌بندی توافق‌شده را رعایت کند.</li>
+      <li>اطلاعات محرمانه را حفظ نماید.</li>
+      <li>مسئولیت کارکنان و نمایندگان خود را بر عهده داشته باشد.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>ماده ۶ - محرمانگی</h2>
+
+    <p>
+      تمامی اطلاعات، اسناد و مدارک مبادله‌شده میان طرفین محرمانه بوده و
+      بدون رضایت کتبی طرف مقابل قابل افشا نخواهد بود.
+    </p>
+  </section>
+
+  <section>
+    <h2>ماده ۷ - فسخ قرارداد</h2>
+
+    <ul>
+      <li>عدم انجام تعهدات اساسی.</li>
+      <li>انحلال یا ورشکستگی هر یک از طرفین.</li>
+      <li>بروز شرایط فورس ماژور.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>ماده ۸ - حل اختلاف</h2>
+
+    <p>
+      اختلافات ابتدا از طریق مذاکره حل خواهد شد و در صورت عدم توافق،
+      موضوع در مراجع صالح قضایی پیگیری می‌گردد.
+    </p>
+  </section>
+
+  <section>
+    <h2>ماده ۹ - نسخ قرارداد</h2>
+
+    <p>
+      این قرارداد در
+      <strong>{{ contract.copiesCount }}</strong>
+      نسخه تنظیم شده و تمامی نسخه‌ها دارای اعتبار یکسان هستند.
+    </p>
+  </section>
+
+  <footer class="signature-section">
+
+    <div class="signature-card">
+      <h3>طرف اول</h3>
+
+      <p>{{ contract.companyARepresentative }}</p>
+
+      <p>{{ contract.companyAPosition }}</p>
+
+      <div class="signature-box">
+        امضا و مهر شرکت
+      </div>
+    </div>
+
+    <div class="signature-card">
+      <h3>طرف دوم</h3>
+
+      <p>{{ contract.companyBRepresentative }}</p>
+
+      <p>{{ contract.companyBPosition }}</p>
+
+      <div class="signature-box">
+        امضا و مهر شرکت
+      </div>
+    </div>
+
+  </footer>
+
+</div>

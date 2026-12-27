@@ -1,0 +1,50 @@
+<div class="pdf-wrapper">
+    <h2>Preview Signed Contract</h2>
+
+    <div class="actions">
+        <div *ngIf="isGenerating">
+            <p>لطفا منتظر بمانید</p>
+            <p-progressBar mode="indeterminate" [style]="{'height': '6px'}"></p-progressBar>
+        </div>
+
+  
+        <button pButton type="button" (click)="downloadPdf()" [disabled]="!pdfBlob">
+           دانلود قرارد داد
+        </button>
+
+        <button pButton type="button" (click)="confirmPdf()" [disabled]="!pdfFile">
+            تایید و ادامه
+        </button>
+    </div>
+
+    <div class="status" *ngIf="errorMessage">
+        {{ errorMessage }}
+    </div>
+
+    <!-- Hidden/visible contract render area used for PDF generation -->
+    <div class="contract-render-container">
+        <div #pdfContent  class="contract-page">
+
+            <!-- Contract body as HTML -->
+            <div class="contract-body">
+
+                <app-contract-template [contract]="contract">
+
+                    <img company-logo src="assets/images/logo.svg" width="80" alt="Company Logo" rossorigin="anonymous">
+
+                </app-contract-template>
+            </div>
+
+            <!-- <div class="signature-section" *ngIf="signatureDataUrl">
+            <div class="signature-label">Signature:</div>
+            <img
+              [src]="signatureDataUrl"
+              alt="Signature"
+              class="signature-image"
+            />
+          </div> -->
+        </div>
+    </div>
+
+    
+</div>

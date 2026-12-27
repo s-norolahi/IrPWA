@@ -1,0 +1,20 @@
+export interface ModifyMoreInfo{
+    svcId:number,
+    chimneyDiameter:number,
+    chimneyHeight:number,
+    horizontalLength:number,
+    kneeyQty:number,
+    capTypeId:number,
+    changeDate:Date|null,
+    useTypeId:number,
+    installPlaceId:number,
+    chimneyTypeId:number,
+    installDate:Date|null,
+    distanceA:number,
+    distanceB:number,
+    distanceC:number,
+    distanceD:number,
+    distanceE:number,
+    metraj:number,
+    panelTypeId:number
+}

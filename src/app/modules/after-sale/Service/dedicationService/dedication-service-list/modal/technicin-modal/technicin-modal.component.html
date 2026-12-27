@@ -1,0 +1,34 @@
+<div style="margin-top: 5px;">
+    <p-accordion [activeIndex]="-1">
+        <p-accordionTab header="جستجو" >
+            <form>
+                <div class="grid-container">                                        
+                    
+                    <div class="col-6 p-fluid">
+                        <c-input type="text" label="کد تکنسین" controlName="techCode" [formGroup]="searchForm"
+                            placeholder="کد تکنسین را وارد نمایید" />
+                    </div>
+                    <div class="col-6 p-fluid">
+                        <c-input type="text" label="نام تکنسین" controlName="techName" [formGroup]="searchForm"
+                            placeholder="نام تکنسین را وارد نمایید" />
+                    </div>
+                    <div class="col-6 p-fluid"> <c-button [buttonConfig]="searchBtn" [loading]="loading"
+                            style="position: relative;top: 17px;" (click)="submitForm()" /></div>
+                </div>
+            </form>
+        </p-accordionTab>
+    </p-accordion>
+</div>
+<recycler [items]="mainList" [itemTemplate]="techTemplate" />
+<ng-template #techTemplate let-part>
+    <div style="display: inline-block;width: 100%; text-align: right">
+        <ul class="partBox">
+            <li><span class="title">کد تکنسین:</span>{{part.code}}</li>  
+            <li><span class="title"
+                >نام تکنسین:</span>{{part.name}}</li>                                    
+        </ul>
+        <div class="btnAdd">
+            <p-button label="افزودن" [outlined]="true" icon="pi pi-plus" (click)="addItemToParent(part)" />
+        </div>
+    </div>
+</ng-template>

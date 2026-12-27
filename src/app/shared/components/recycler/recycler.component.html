@@ -1,0 +1,6 @@
+<div class="list-container" [style.maxHeight.vh]="maxHeigh">
+    <ng-container *ngFor="let item of items"             
+        [ngTemplateOutlet]="itemTemplate"
+        [ngTemplateOutletContext]="{ $implicit: item }">      
+    </ng-container>
+  </div>

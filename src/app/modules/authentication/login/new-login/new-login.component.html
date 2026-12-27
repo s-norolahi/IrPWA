@@ -1,0 +1,32 @@
+<div class="login-container">
+    <form [formGroup]="form" class="login-form">
+
+
+        <div class="t-Form-inputContainer col col-null">
+
+            <div class="t-Form-itemWrapper">
+                <img id="P9999_LOGO" class="display_image apex-item-image" style="margin:auto ;width: 100px;"
+                    src="../../../../../assets/image/logo.svg" alt="Logo"
+                    title="Logo" loading="lazy">
+            </div>
+            <p>سامانه خدمات پس از فروش عظام</p>
+        </div>
+
+        <div>
+            <input type="text" pInputText formControlName="userName" autocomplete="off" placeholder="نام کاربری" />
+        </div>
+        <div>
+            <!-- <input type="password" pInputText formControlName="pass" autocomplete="off" placeholder="رمز عبور" /> -->
+            <p-password [toggleMask]="true" formControlName="pass" placeholder="رمز عبور" [feedback]="false" />
+
+        </div>
+        <div *ngIf="showSms" style="padding-top:8px ;">
+            <input type="text" maxlength="5" pInputText formControlName="code" autocomplete="off"
+                placeholder="کد ورود" />
+        </div>
+        <p-button label="ورود" type="button" [loading]="loading" (click)="onSubmit()"
+            class="p-button-success btnLogin baseBtn" />
+        <p-button *ngIf="showSms" label="دریافت کد" type="button" (click)="getCode()" [loading]="smsLoading"
+            class="p-button-success btnLogin baseBtn btnSms" />
+    </form>
+</div>

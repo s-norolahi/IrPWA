@@ -1,0 +1,91 @@
+
+<p-accordion [activeIndex]="activeIndex">
+    <p-accordionTab header="جستجو" >
+        <form [formGroup]="searchForm">
+            <div class="grid-container">                                        
+                <div class="col-6">
+                    <c-dropdown formControlName="productId" [options]="productList" placeholder="محصول را انتخاب نمایید"
+                    label="محصول" [controlItem]="searchForm.get('productId')"  />
+                </div>
+                <div class="col-6">
+                    <c-input type="text" label="کد قطعه" controlName="partNo" [formGroup]="searchForm"
+                        placeholder="کد قطعه را وارد نمایید" />
+                </div>
+                <div class="col-6 ">
+                    <c-input type="text" label="نام قطعه" controlName="partName" [formGroup]="searchForm"
+                        placeholder="نام قطعه را وارد نمایید" />
+                </div>
+                <div class="col-6"> <c-button [buttonConfig]="searchBtn" [loading]="loading"
+                        style="position: relative;top: 17px;" (click)="submitForm()" /></div>
+            </div>
+        </form>
+    </p-accordionTab>
+</p-accordion>
+<recycler [items]="partList" [itemTemplate]="partTemplate" *ngIf="!showSlider"/>
+<div style="direction: ltr;" *ngIf="showSlider">
+    <ng-container *ngTemplateOutlet="tmCarousel"></ng-container>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ng-template #partTemplate let-part>
+    <div style="display: inline-block;width: 100%; text-align: right">
+        <ul class="partBox">
+            <li>
+                <div (click)="setcarouselImages(part)">
+                    <img [src]="'data:image/png;base64,'+part.imageList[part.defaultImageSrc]"
+                        style="width: 100px;height: 100px;border-radius: 5px;" /></div>
+                <c-input-number (onChange)="setQty($event,part)" [defaultValue]="1" *ngIf="fromRegisterOrder"/>
+            </li>
+            <li>
+                <div class="block">
+                    <p><span class="title">کد قطعه:</span>{{part.partNo}}</p>
+                    <p><span class="title">قیمت:</span>{{part.price |number}}</p>
+                    <p><span class="title">قیمت مصرف کننده:</span>{{part.customerPrice |number}}</p>
+                    <p><span class="title">نام قطعه:</span>{{part.partName}}</p>
+
+                    <ul class="imageBox">
+                        <li *ngFor="let itm of part.imageList;index as i" (click)="setDefaultImage(i,part)">
+                            <img [src]="'data:image/png;base64,'+itm" style="width:20px;height: 20px;border-radius: 5px;" />
+                        </li>
+
+                    </ul>
+                    <br />
+                    <p *ngIf="fromRegisterOrder">
+                        <p-button label="افزودن" [outlined]="true" icon="pi pi-plus" (click)="addItemToParent(part)" />
+                    </p>
+
+                </div>
+            </li>
+        </ul>
+
+    </div>
+</ng-template>
+
+<ng-template #tmCarousel>    
+    
+    <p-button icon="pi pi-times" [rounded]="true" [text]="true" severity="danger" (click)="showSlider=false;"/>
+    <p-carousel [value]="products" [numVisible]="1" [numScroll]="1" [circular]="false"
+        [responsiveOptions]="responsiveOptions">
+        <ng-template let-product pTemplate="item">            
+                <img [src]="'data:image/png;base64,'+product" [alt]="" style="width: 100%;border-radius: 10px;height: 250px;" />
+            
+        </ng-template>
+    </p-carousel>
+</ng-template>

@@ -1,0 +1,35 @@
+<p-card>
+
+    <div class="contract-box" (scroll)="onScroll($event)">
+
+        <app-contract-template [contract]="contract">
+
+            <img company-logo src="assets/images/logo.png" width="80" alt="Company Logo" crossorigin="anonymous">
+
+        </app-contract-template>
+    </div>
+    
+    <div style="display: inline-block;width: 99%;">        
+        <input [(ngModel)]="accepted" [disabled]="!scrolledToBottom" type="checkbox" />        
+        <label>متن فوق را به طور کامل مطالعه نموده و تمامی مفاد آن را قبول دارم.</label>
+    </div>
+    <div class="actions">
+
+        <!-- <p-checkbox
+    [(ngModel)]="accepted"
+    [disabled]="!scrolledToBottom"
+    binary="true"
+    >
+    </p-checkbox> -->
+
+
+
+        <button pButton label="ادامه" [disabled]="!accepted" (click)="confirm()" style="height: 33px;">
+        </button>
+        <button pButton label="مرحله قبل" (click)="prevStep()" style="height: 33px;margin-right: 5px;">
+        </button>
+
+
+    </div>
+
+</p-card>

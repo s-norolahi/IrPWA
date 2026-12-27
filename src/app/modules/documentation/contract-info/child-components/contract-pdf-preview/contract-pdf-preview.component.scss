@@ -1,0 +1,94 @@
+.pdf-wrapper {
+    padding: 16px;
+    height: 130px;
+    overflow: hidden;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #1976d2;
+    color: #fff;
+    font-family: "DroidKufi" !important;
+}
+
+button[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.status {
+    margin: 12px 0;
+    color: #c62828;
+    font-weight: 600;
+}
+
+.contract-render-container {
+    background: #f5f5f5;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    // overflow-x: auto;
+    // transform: scale(0.9);
+    // transform-origin: top right;
+}
+
+.contract-page {
+    width: 794px;
+    min-height: 1123px;
+    margin: 0 auto;
+    background: white;
+    padding: 40px;
+    box-sizing: border-box;
+    color: #111;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+.header h1 {
+    margin: 0 0 8px;
+    font-size: 24px;
+}
+
+.meta {
+    color: #666;
+    margin-bottom: 24px;
+}
+
+.contract-body {
+    font-size: 14px;
+    white-space: normal;
+    word-break: break-word;
+}
+
+.signature-section {
+    margin-top: 48px;
+    border-top: 1px solid #ddd;
+    padding-top: 16px;
+}
+
+.signature-label {
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.signature-image {
+    width: 220px;
+    max-height: 100px;
+    object-fit: contain;
+    border: 1px solid #ccc;
+    background: #fff;
+}
+
+.preview-frame {
+    margin-top: 16px;
+}

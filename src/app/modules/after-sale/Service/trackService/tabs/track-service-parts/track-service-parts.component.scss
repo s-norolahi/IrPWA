@@ -1,0 +1,46 @@
+@use "../../../../../../../assets/styles/variables.scss" as v;
+.partPanel{
+    display: block;
+    width: 100%;
+    border: 1px solid #cccd;
+    border-radius: 5px;
+    margin-top: 8px;
+}
+.partHeader{
+    display: inline-block;
+    width: 100%;
+    background:v.$detail-header-color;
+    padding: 1%;
+    border-radius: 5px 5px 0px 0px;    
+    color: v.$detail-header-font-color;
+}
+.addBtn{
+    margin-right: 5px;
+    position: relative;
+    top: 4px;
+}
+.partBox{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.partBox li{
+    list-style:  none;;
+    flex-basis: 135px;
+}
+.partBox li span {
+    color: v.$prop-title-color !important;
+}
+.partBox{
+    padding: 5px 10px !important;
+    margin-top: 0px !important;
+    padding-inline-start: 10px !important;
+    border: 1px solid v.$border-color;
+    border-radius: 5px;
+    gap: 5px;
+    
+}
+.partHeader a:hover{
+    cursor: pointer !important;
+    
+}

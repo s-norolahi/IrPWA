@@ -1,0 +1,17 @@
+::ng-deep .qrCodeBtn .p-button{  
+    background-color: #ffffff;  
+    border: none; 
+    cursor: pointer;  
+    justify-content: center;   
+    align-items: center; 
+     
+    background-size: contain;  
+    background-repeat: no-repeat; 
+    width: 40px;   
+    height: 40px; 
+}  
+
+
+::ng-deep .qrCodeBtn:hover .p-button{  
+    opacity: 0.8;   
+}  

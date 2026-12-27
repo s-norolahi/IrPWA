@@ -1,0 +1,32 @@
+.camera {
+    position: relative;
+    width: 320px;
+    margin: auto;
+  }
+  
+  video {
+    width: 100%;
+    border-radius: 10px;
+  }
+  
+  .circle {
+  
+    position: absolute;
+    top: 50%;
+    left: 50%;
+  
+    width: 220px;
+    height: 220px;
+  
+    border-radius: 50%;
+    border: 4px solid #00ff99;
+  
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  
+  .status {
+    text-align: center;
+    margin-top: 15px;
+  }
+  

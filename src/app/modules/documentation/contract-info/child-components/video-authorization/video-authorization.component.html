@@ -1,0 +1,27 @@
+<p-card header="احراز هویت زنده (Liveness)">
+    <div class="camera-wrapper">
+      <video #video autoplay muted playsinline></video>
+      
+      <!-- Guidelines -->
+      <div class="overlay-circle" [class.valid]="faceInFrame"></div>
+      
+      <!-- Status Indicators -->
+      <div class="status-panel">
+        <div [class.active]="faceInFrame" *ngIf="!faceInFrame">👤 صورت در کادر</div>
+        <div [class.active]="headMovementVerified" *ngIf="!headMovementVerified">↔️ حرکت سر به چپ و راست</div>
+        <div [class.active]="speechVerified" *ngIf="!speechVerified">🎙️ تایید گفتار</div>
+      </div>
+    </div>
+  <div class="debug-panel" style="background: rgba(0,0,0,0.7); color: white; padding: 10px; border-radius: 8px;">
+  <p>Status: {{ speechFeedback }}</p>
+  <p>Speech Verified: {{ speechVerified ? '✅' : '❌' }}</p>
+  <p>Head Movement: {{ headMovementVerified ? '✅' : '❌' }}</p>
+</div>
+    <div class="instruction">
+      <p>لطفا در مرکز دایره قرار بگیرید، سر خود را کمی به چپ و راست بچرخانید و جمله زیر را بلند بگویید:</p>
+      <p class="phrase">"{{ phrase }}"</p>
+    </div>
+  
+    <p-progressBar *ngIf="recording" mode="indeterminate" [style]="{'height': '6px'}"></p-progressBar>
+  </p-card>
+  

@@ -1,0 +1,23 @@
+<c-layout />
+<div class="mainContent  center">
+    <div [ngClass]="{hidden:(showDetail)}">
+        <recycler [items]="list" [itemTemplate]="newsTemplate" />
+    </div>    
+    <div *ngIf="showDetail">
+        <p >{{detail.mainContent}}</p>
+        <a (click)="showDetail=false">بازگشت</a>    
+    </div>
+    
+</div>
+<ng-template #newsTemplate let-item>
+        
+            <div class="grid-container  parentContainer" >
+                <div class="col-12"><span style="color: #1809a6;" [ngClass]="{'bold': item.unRead}">{{item.title}}</span></div>
+                <div class="col-12" class="content"><span>{{item.contentDesc}}</span>                    
+                </div>
+                <div class="col-12">
+                    <a class="moreInfo" (click)="showMoreInfo(item.id)" >مشاهده بیشتر</a>
+                    <a *ngIf="item.hasAttachment" class="moreInfo downloadAttachment" (click)="downloadAttachment(item.id)">دانلود</a>
+                </div>
+            </div>        
+</ng-template>

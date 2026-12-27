@@ -1,0 +1,19 @@
+<div class="contract-container" *ngIf="contractContent">
+
+    <header class="contract-header">
+
+
+        <div class="title-area">
+            <h1>{{contractContent()?.header}}</h1>
+
+        </div>
+    </header>
+    <section class="intro" *ngFor="let clause of contractContent()?.clauses">
+        <p>
+            {{clause.clause.replace(' {{tehchnicianName}} ',userDisplayName)}}
+        </p>
+    </section>
+
+
+    
+</div>

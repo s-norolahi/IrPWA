@@ -1,0 +1,29 @@
+.mainContent{
+    top: 10px;;
+}
+.bold{
+    font-weight: bold;
+}
+.moreInfo{   
+    font-weight: bold;
+    font-size: 10px;
+    color: rgba(50, 5, 250, 0.867);
+}
+.content{    
+    line-height: 3;
+    text-align: right;
+    padding-right: 10px;
+}
+.downloadAttachment{
+    position: relative;
+    right: 60%;
+}
+.content::before{
+    content: '*';
+    font-size: 20px;    
+    color: red !important;
+    top: 5px;
+    position: relative;
+    top: 5px;
+    padding-left: 10px;
+}

@@ -1,0 +1,28 @@
+
+<div class="speech-test-container">
+  <h2>Speech Test</h2>
+
+  <p><strong>Supported:</strong> {{ supported ? 'Yes' : 'No' }}</p>
+  <p><strong>Status:</strong> {{ status }}</p>
+  <p><strong>Error:</strong> {{ errorMessage || '-' }}</p>
+
+  <div class="buttons">
+    <button type="button" (click)="startRecognition()" [disabled]="!supported">
+      Start Speech
+    </button>
+
+    <button type="button" (click)="stopRecognition()" [disabled]="!supported">
+      Stop Speech
+    </button>
+  </div>
+
+  <div class="box">
+    <h3>Interim Transcript</h3>
+    <div class="text-area">{{ transcript || '...' }}</div>
+  </div>
+
+  <div class="box">
+    <h3>Final Transcript</h3>
+    <div class="text-area">{{ finalTranscript || '...' }}</div>
+  </div>
+</div>

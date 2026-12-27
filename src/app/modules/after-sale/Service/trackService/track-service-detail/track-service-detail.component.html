@@ -1,0 +1,28 @@
+<div class="mainContent"  *ngIf="selectedItem ">    
+    <ng-container *ngTemplateOutlet="topTabs" />
+    <track-service-customer *ngIf="(activeTab==0)" #customerComponent [currentCustomer]="selectedItem.customerTab" [currentSvcId]="selectedItem.statusTab.svcId" (hideLoading)="loading=false"/>    
+    <track-service-status *ngIf="(activeTab==1)"  #statusComponent  (changeProductId)="changeProductId($event)"  (afterSave)="afterStatusSave($event)" (hideLoading)="loading=false"/>    
+    <track-service-parts *ngIf="(activeTab==2)"  [currentSvcId]="selectedItem.statusTab.svcId" />    
+    <track-service-sdr *ngIf="(activeTab==3)"  #sdrComponent  [currentProductId]="selectedItem.statusTab.productId"  [currentSvcId]="selectedItem.statusTab.svcId"/>  
+    <track-service-attachment  *ngIf="(activeTab==4)"  #attachmentComponent   [currentSvcId]="selectedItem.statusTab.svcId"  [selectedItem]="selectedItem.attachmentTab" (hideLoading)="loading=false"/>              
+    <app-track-service-prices *ngIf="(activeTab==5)"  [currentSvcId]="selectedItem.statusTab.svcId"  [selectedItem]="selectedItem.priceTab" (hideLoading)="loading=false"/>    
+    <app-track-service-more-info *ngIf="(activeTab==6)"  [currentSvcId]="selectedItem.statusTab.svcId"  [selectedItem]="selectedItem.moreInfoTab" (hideLoading)="loading=false"/>    
+    <div class="DetailtoolBar" *ngIf="showSaveBtn" >
+        <c-button [buttonConfig]="saveBtnConfig" (btnClick)="submit()"  [loading]="loading"  />
+    </div>
+    <br/>
+</div>
+
+
+
+<ng-template #topTabs >
+    <div class="topMenu">            
+        <a class="circleBtn" [ngClass]="{'activeTab': activeTab === 0}" title="مشتری" (click)="setSelectedTab(0)"> <img src="../../../../../assets/image/customer.png"  class="icon" alt="Order Icon"> </a>
+        <a class="circleBtn" [ngClass]="{'activeTab': activeTab === 1}" title="وضعیت" (click)="setSelectedTab(1)"><img src="../../../../../assets/image/status.png"  class="icon" alt="Order Icon"></a>
+        <a class="circleBtn" [ngClass]="{'activeTab': activeTab === 2}" title="قطعات" (click)="setSelectedTab(2)"><img src="../../../../../assets/image/parts.png"  class="icon" alt="Order Icon"></a>                    
+        <a class="circleBtn" [ngClass]="{'activeTab': activeTab === 3}" title="کدهای فنی" (click)="setSelectedTab(3)"><img src="../../../../../assets/image/sdr.png"  class="icon" alt="Order Icon"></a>        
+        <a class="circleBtn" [ngClass]="{'activeTab': activeTab === 4}" title="پیوست" (click)="setSelectedTab(4)"><img src="../../../../../assets/image/attachments.png"  class="icon" alt="Order Icon"></a>
+        <a class="circleBtn" [ngClass]="{'activeTab': activeTab === 5}" title="هزینه" (click)="setSelectedTab(5)"><img src="../../../../../assets/image/price.png"  class="icon" alt="Order Icon"></a>
+        <a class="circleBtn" [ngClass]="{'activeTab': activeTab === 6}" title="اطلاعات تکمیلی" (click)="setSelectedTab(6)"><img src="../../../../../assets/image/moreInfo.png"  class="icon" alt="Order Icon"></a>
+    </div>    
+</ng-template>

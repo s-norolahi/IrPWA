@@ -1,0 +1,62 @@
+$selectedColor: #6e70f7;
+$white: #fff;
+
+.monthBox {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    flex-basis: 200px;
+    gap: 5px;
+    overflow-x: auto;
+}
+
+.monthBox li {
+    list-style: none;
+    min-width: 50px;
+    // border: 1px solid $selectedColor;
+    border-radius: 5px;
+    padding: 1%;
+    text-align: center;
+}
+
+.monthBox li:hover {
+    cursor: pointer;
+}
+
+.activeMonth {
+    background-color: $selectedColor ;
+    color: $white ;
+}
+
+.accounts,.transactionItem {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px;
+}
+
+.accountsOuter {
+    margin-top: 50px;
+    border: 1px solid $selectedColor;
+    border-radius: 5px;
+}
+
+.accounts a {
+    color: $selectedColor;
+}
+.accounts i{
+    min-width: 50px;
+    position: relative;
+    top:5px;
+
+}
+.accounts span{
+    font-weight: bold;
+    min-width: 150px;    
+}
+.transactionItem{
+    justify-content: space-between;
+}
+.transactionItem span{min-width: 100px;}
+.transactionOuter{
+    padding: 2%;
+}

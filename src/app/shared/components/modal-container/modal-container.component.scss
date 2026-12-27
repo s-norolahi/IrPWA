@@ -1,0 +1,9 @@
+::ng-deep  .p-dialog .p-dialog-content{
+    padding: 0px 5px !important;
+}
+::ng-deep{
+    .p-dialog-header{
+        background-color: #e0e0e0;
+        padding: 8px !important;
+    }
+}

@@ -1,0 +1,33 @@
+.partBox{
+    display: inline-flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 2% ;
+    width: 70%;
+    column-gap: 10px;
+}
+.partBox li{
+    list-style:  none;;
+     flex-basis: 40%;
+}
+.partBox ul{
+    padding: 0px !important;
+    margin: 0px !important;    
+}
+.btnAdd {
+    float: left;
+    position: relative;
+    top: 25px;
+}
+.title{
+    font-weight: bold;
+    color: #868585;
+    font-weight: bold;
+    font-size: 12px;
+}
+::ng-deep .p-button-icon{
+    position: relative !important;
+    left: 8px !important;
+}

@@ -1,0 +1,19 @@
+input {
+    width: 80%;
+}
+
+.captchaImage {
+    width: 100px !important;
+    height: 44px !important;
+    right: 35px !important;
+    border-radius: 0 5px 5px 0px;
+}
+.refreshBtn{
+    position: absolute;
+      right: 150px;
+      margin-top: 16px;
+      height: 20px;
+      display: flex;
+      bottom: 48px;
+      cursor: pointer;
+}

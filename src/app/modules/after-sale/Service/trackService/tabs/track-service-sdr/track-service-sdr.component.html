@@ -1,0 +1,76 @@
+<div class="sdrPanel">
+    <div class="sdrHeader">
+        <label class="rightFloat" dir="ltr">(ایراد به اظهار مشتری)ایراد ظاهری</label>
+        <a class="leftFloat" (click)="showSymptomModal()">افزودن<i class="pi pi pi-plus addBtn"></i></a>
+    </div>
+    <recycler [items]="symptomList" [itemTemplate]="symTemplate" />
+</div>
+
+<div class="sdrPanel">
+    <div class="sdrHeader">
+        <label class="rightFloat" dir="ltr">(تشخیص تکنسین)ایراد فنی</label>
+        <a class="leftFloat" (click)="showDefectModal()">افزودن<i class="pi pi pi-plus addBtn"></i></a>
+    </div>
+    <recycler [items]="defectList" [itemTemplate]="defTemplate" />
+</div>
+
+<div class="sdrPanel">
+    <div class="sdrHeader">
+        <label class="rightFloat" dir="ltr">(اجرت)رفع ایراد</label>
+        <a class="leftFloat" (click)="showRepairModal()">افزودن<i class="pi pi pi-plus addBtn"></i></a>
+    </div>
+    <recycler [items]="repairList" [itemTemplate]="repairTemplate" />
+</div>
+
+
+
+
+
+
+
+
+
+
+<modal-container #symptomModalContainer width="60rem" headerTitle="انتخاب ایراد ظاهری">
+    <symptom-modal #symptomModal (placeInParent)="placeSymptom($event)" />
+</modal-container>
+
+<modal-container #defectModalContainer width="60rem" headerTitle="انتخاب ایراد فنی">
+    <defect-modal #defectModal (placeInParent)="placeDefect($event)" />
+</modal-container>
+
+<modal-container #repairModalContainer width="60rem" headerTitle="انتخاب رفع ایراد">
+    <repair-modal #repairModal (placeInParent)="placeRepair($event)" />
+</modal-container>
+
+
+
+<ng-template #symTemplate let-sym>
+    <div style="display: inline-block;width: 100%; text-align: right">
+        <ul class="repairBox" style="padding-inline-start: 0px">
+            <li><span>{{sym.title}}</span></li>
+            <li><a class="leftFloat" (click)="removeSymptom(sym)"><i class="pi pi-trash" style="color: red;"></i></a></li>
+        </ul>        
+    </div>
+</ng-template>
+<ng-template #defTemplate let-def>
+    <div style="display: inline-block;width: 100%; text-align: right">
+        <ul class="repairBox" style="padding-inline-start: 0px">
+            <li><span>{{def.title}}</span></li>
+            <li><a class="leftFloat" (click)="removeDefect(def)"><i class="pi pi-trash" style="color: red;"></i></a></li>
+        </ul>        
+    </div>
+</ng-template>
+
+<ng-template #repairTemplate let-rep>
+    <div style="display: inline-block;width: 100%; text-align: right">
+        <ul class="responsive-list " style="padding-inline-start: 0px">
+            <li>{{rep.title}}</li>
+            <li>{{rep.qty}}<span>عدد</span></li>
+            <li>{{rep.price |number}}<span>تومان</span></li>
+            <li><span>به عهده </span>{{rep.paymentType}}</li>
+            <li *ngIf="isMobile"></li>
+            <li><a class="leftFloat" (click)="removeRepair(rep)"><i class="pi pi-trash" style="color: red;"></i></a></li>
+        </ul>
+    </div>
+</ng-template>

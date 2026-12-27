@@ -1,0 +1,116 @@
+$primary-color:#28a745;
+$body-color:#fff;
+$main-content-color:#fff;
+$hamberger-color:#2d3436;
+$font-color:#000;
+$input-border-color:#d1d5db;
+
+body{
+    background-color:$body-color ;
+}
+// .p-button{
+//     border-radius: 50px;
+//     background-color: $primary-color;
+//     border-color: $primary-color;
+//     min-width: 110px;
+// }
+.base-page{
+    height: 100vh;
+    overflow: hidden;   
+    overflow-y:  auto;    
+    background-color: $main-content-color;
+    padding-top:0;
+    padding-bottom: 0px;
+    // justify-content: center;
+    // align-items: center;
+    width: 40.4%;
+    display: block;
+    margin: 0 auto;
+    position: relative;
+    max-height: 100vh;
+    // overflow-y: hidden;
+}
+.cLabel{
+    border-color: $input-border-color !important;
+}
+::placeholder,.p-dropdown-label {
+    color: $input-border-color;
+    opacity: 1; /* Firefox */
+    font-size: 11px;;
+  }
+  .p-inputwrapper-focus > span,.ng-dirty span,.filledValue span{
+    font-size: 13px;
+    color: $font-color !important;
+  }
+/*******************header************************************/ 
+.hamburger {
+    width: 32px;
+    height: 32px;
+    color: $hamberger-color;
+}
+.menu-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $font-color;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo-icon {
+    width: 32px;
+    height: 32px;
+}
+.header {
+    position: absolute;  
+    width: 100%;
+    margin: 0 auto;
+    right: 0;
+    display: flex;
+    background-color: $body-color;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    justify-content: space-between;
+    direction: ltr;
+    padding: 0 5px;
+    top: 0;
+    border-right: 1px solid $main-content-color;
+    border-left: 1px solid $main-content-color;
+  }
+  .p-accordion-header{
+    direction: ltr;
+  }
+  .p-accordion-header span{
+    position: relative;
+    left: 80%;
+  }
+  /*******************LIST AND SELECTED ROW***************/
+  .addNewBtn {
+    position: absolute;
+
+    z-index: 11;
+    left: 42px;
+    top: 63px;
+    border-radius: 20px !important;
+}
+
+.p-button.p-button-icon-only.p-button-rounded{
+    width: 2rem !important;
+    height: 2rem !important;
+}
+.activeRow{
+    border:1px solid #2cec35;
+}
+
+ /*******************header************************************/ 
+@media (max-width: 768px) {
+    .base-page{
+        width: 100%;
+    }
+}

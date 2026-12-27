@@ -1,0 +1,22 @@
+:host ::ng-deep .p-autocomplete-panel {
+    position: absolute;
+    bottom: 100%; /* Positions panel above the dropdown */
+    top: auto !important;
+  }
+
+  .flaotLabel{
+    right: 14px;
+    position: relative;
+    display: block;
+    top: 9px;
+    background: #fff;
+    width: fit-content;
+    padding: 0 6px;
+    font-size: 11px;
+    color: #000;
+    z-index: 11;
+}  
+:host ::ng-deep .p-autocomplete {
+    width: 100% !important;
+}
+:host ::ng-deep .p-autocomplete-input{width: 100%;}

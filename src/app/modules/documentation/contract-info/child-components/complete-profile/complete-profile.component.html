@@ -1,0 +1,52 @@
+<div class="mainContent  center" *ngIf="profile()" class="layoutContainer">
+    <p>
+        {{help}}
+    </p>
+    <div class="grid-container">
+        <div class="col-6">
+            <c-label label="نام" [value]="profile()?.firstName" />
+        </div>
+        <div class="col-6">
+            <c-label label="نام خانوادگی" [value]="profile()?.lastName" />
+        </div>
+    </div>
+    <div class="grid-container">
+        <div class="col-6">
+            <c-label label="نام پدر" [value]="profile()?.fatherName" />
+        </div>
+        <div class="col-6">
+            <c-label label="شماره شناسنامه" [value]="profile()?.idNumber" />
+        </div>
+    </div>
+    <div class="grid-container">
+        <div class="col-6">
+            <c-label label="کد ملی" [value]="profile()?.nationalCode" />
+        </div>
+        <div class="col-6">
+            <c-label label="کد پستی" [value]="profile()?.zipCode" />
+        </div>
+    </div>
+    <div class="grid-container">
+        <div class="col-12">
+            <c-label label="آدرس" [value]="profile()?.address" />
+        </div>
+    </div>
+    <div class="grid-container">
+        <div class="col-12">
+            <c-label label="نوع سرویس" [value]="profile()?.serviceType" />
+        </div>
+    </div>
+    <div class="grid-container">
+        <div class="col-12">
+            <c-label label="محصولات" [value]="profile()?.products" />
+        </div>
+    </div>
+    <div class="grid-container">
+        <div class="col-12">
+            <c-label label="استان و شهر حوزه فعالیت" [value]="profile()?.activityRegion" />
+        </div>
+    </div>
+    <div class="center">
+        <c-button [buttonConfig]="confirmConfig" (btnClick)="confirmProfileInfo()" />
+    </div>
+</div>

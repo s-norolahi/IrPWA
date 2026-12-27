@@ -1,0 +1,33 @@
+<div *ngIf="currentCustomer">
+    <form [formGroup]="form">
+        <c-dropdown formControlName="nationalTypeId" [options]="nationalTypeList" placeholder="نوع کد ملی" label="نوع کد ملی"
+            [controlItem]="form.get('nationalTypeId')" [value]="currentCustomer.nationalTypeId">
+        </c-dropdown>
+        <c-input type="text" label="کد ملی" controlName="nationalCode" [formGroup]="form" [maxlength]="10" [defaultValue]="currentCustomer.nationalCode"
+            placeholder="کد ملی را وارد نمایید" />
+    </form>
+    <c-label label="نام مشتری" [value]="currentCustomer.customerName" />    
+    <c-label label="شهر" [value]="currentCustomer.city" />
+    <c-label label="منطقه" [value]="currentCustomer.region" />
+    <c-label label="محله" [value]="currentCustomer.parish" />
+    <div class="phone">
+        <c-label label="موبایل" [value]="currentCustomer.mobile" />
+        <a *ngIf="currentCustomer.mobile!=null" [href]="'tel:'+currentCustomer.mobile"><img src="../../../../../assets/image/phone.png" /> </a>
+    </div>
+    <div class="phone">
+        <c-label label="موبایل 2" [value]="currentCustomer.secondMobile" />
+        <a *ngIf="currentCustomer.secondMobile!=null" [href]="'tel:'+currentCustomer.secondMobile"><img src="../../../../../assets/image/phone.png" /> </a>
+    </div>
+    <div class="phone">
+        <c-label label="منزل" [value]="currentCustomer.homeTel" />
+        <a *ngIf="currentCustomer.homeTel!=null" [href]="'tel:'+currentCustomer.homeTel"><img src="../../../../../assets/image/phone.png" /> </a>
+    </div>
+    <div class="phone">
+        <c-label label="منزل 2" [value]="currentCustomer.secondHomeTel" />
+        <a *ngIf="currentCustomer.secondHomeTel!=null" [href]="'tel:'+currentCustomer.secondHomeTel"><img src="../../../../../assets/image/phone.png" /> </a>
+    </div>
+    
+    
+    <textarea-label label="آدرس" [value]="currentCustomer.address" />
+    
+</div>

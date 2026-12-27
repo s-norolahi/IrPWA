@@ -1,0 +1,26 @@
+@use "../../../assets/styles/variables.scss" as v;
+.footer{
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    bottom: 5px;
+    z-index: 2;
+    // border-top: 1px solid #ccc;
+}
+.footerMenu{
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 15px 10px 15px;
+    border-bottom: 1px solid #f5f2f2;
+    position: absolute;
+    /* margin-bottom: 13px; */
+    background-color: v.$footer-menu-background-color;
+    border-radius: 10px 10px 0 0 ;
+    /* top: 25px; */
+    bottom: -5px;
+    width: 100%;
+}
+.footerMenu .pi{
+    color: v.$footer-menu-color;
+}
+.active {color:v.$footer-menu-active-color !important;font-size: 1.5rem !important;}

@@ -1,0 +1,27 @@
+<div class="mainContent">
+    <p>تمدید قرارداد</p>
+
+    <form [formGroup]="form">
+        <div class="grid-container">
+            <div class="col-12 center">
+                <c-input label="کد ارسالی" controlName="code" [formGroup]="form"
+                    placeholder="کد ارسالی را وارد نمایید" />
+                <p>آدرس:بلوار آفریقا،بالاتر از میرداماد بلوار هرمز ستاری پلاک 12 </p>
+                <p> کدپستی: 1968955341</p>
+            </div>
+
+        </div>
+
+        <div style="display: flex; flex-direction:row;justify-content: space-around;">
+
+            <div>
+                <c-button [buttonConfig]="submitConfig" (btnClick)="submit()" [loading]="saveLoading" />
+            </div>
+            <div *ngIf="countdown>0"><span>{{remainMinute}}:{{remainSecond}}</span></div>
+            <div>
+                <c-button [buttonConfig]="resendConfig" (btnClick)="resend()" [loading]="sendCodeLoading"
+                    [disabled]="countdown>0" />
+            </div>
+        </div>
+    </form>
+</div>
