@@ -2,7 +2,8 @@ name: Build Android APK
 
 on:
   push:
-    branches: [ "main", "master" ] # یا نام برنچ اصلی خودتون (مثلا master یا main)
+    branches: [ "main", "master" ]
+  workflow_dispatch: # اجازه می‌دهد دکمه Run workflow را به صورت دستی از خود گیت‌هاب بزنید
 
 jobs:
   build:
@@ -24,13 +25,13 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install dependencies & Build Angular
+      - name: Install Frontend Dependencies & Build Angular
         run: |
-          cd Frontend   # اگر فایل package.json در پوشه Frontend است، این خط رو نگه دارید
+          cd Frontend
           npm install
           npm run build -- --configuration production
 
-      - name: Sync Capacitor Android
+      - name: Add/Sync Capacitor Android
         run: |
           cd Frontend
           npx cap sync android
@@ -45,4 +46,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: app-debug-apk
-          path: Frontend/android/app/build/outputs/apk/debug/app-debug.yml # یا مسیر فایل apk خروجی
+          path: Frontend/android/app/build/outputs/apk/debug/app-debug.apk
